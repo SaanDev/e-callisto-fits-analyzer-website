@@ -66,7 +66,7 @@ export function softwareData(): Thing {
     description: defaultDescription,
     url: absoluteUrl('/'),
     image: absoluteUrl('/og-image.jpg'),
-    screenshot: [absoluteUrl('/showcase/radio.webp'), absoluteUrl('/showcase/solar.webp'), absoluteUrl('/showcase/gcs.webp')],
+    screenshot: [absoluteUrl('/showcase/main-window-v3.3.0.webp'), absoluteUrl('/showcase/solar.webp'), absoluteUrl('/showcase/gcs.webp')],
     applicationCategory: 'EducationalApplication',
     applicationSubCategory: 'Solar radio astronomy and solar physics',
     operatingSystem: 'Windows 10 and 11 (x64), Windows 11 (ARM64), macOS 13 or later (Apple silicon), Debian and Ubuntu (x64 and ARM64)',

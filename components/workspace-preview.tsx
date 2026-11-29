@@ -6,7 +6,7 @@ import { Radio, Orbit, Box, ArrowUpRight, Maximize2, X } from 'lucide-react';
 import { asset } from '@/lib/site';
 
 const views = [
-  { id: 'radio', name: 'Radio spectra', image: 'radio.webp', height: 1120, caption: 'Process spectra. Measure solar radio bursts.', alt: 'e-CALLISTO FITS Analyzer displaying a background-subtracted solar radio dynamic spectrum with frequency, time and intensity axes', link: '/guide/processing-tools/', icon: Radio },
+  { id: 'radio', name: 'Radio spectra', image: 'main-window-v3.3.0.webp', height: 1062, caption: 'Process spectra. Measure solar radio bursts.', alt: 'e-CALLISTO FITS Analyzer main window showing a background-subtracted solar radio spectrum with flare, CME, DONKI and radio burst markers', link: '/guide/processing-tools/', icon: Radio },
   { id: 'imaging', name: 'Solar imaging', image: 'solar.webp', height: 1172, caption: 'Track eruptions. Explore magnetic context.', alt: 'Solar Image Analyzer showing solar imagery, PFSS magnetic field lines and a CME height–time plot', link: '/tools/solar-imaging/', icon: Orbit },
   { id: 'gcs', name: '3D CME fitting', image: 'gcs.webp', height: 1249, caption: 'Reconstruct a CME from multiple viewpoints.', alt: 'GCS CME fitting workspace with a red wireframe fitted to three coronagraph viewpoints', link: '/tools/gcs-fitting/', icon: Box },
 ];
