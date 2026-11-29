@@ -96,26 +96,51 @@ height of its top is \(h = 1\,R_\odot + 2r\).
 \end{align}
 Uncertainties are propagated from the covariance of the fitted coefficients.
 
-\section{Geomagnetic response}
-\label{sec:geo-formulas}
+\subsection{Lengths and areas on the solar sphere}
+\label{sec:formulas-surface}
+\index{formulas!surface measurements}
 
-\paragraph{Derived solar-wind parameters.} Where OMNI data are not yet published, the derived
-quantities are computed from the L1 measurements with OMNI's own formulas
-\parencite{king2005}, with \(V\) in km\,s\(^{-1}\), \(N_p\) in cm\(^{-3}\), \(T\) in K and
-\(B\), \(B_z\) (GSM) in nT:
-\begin{align}
-  P_\mathrm{dyn} &= 2\times10^{-6}\,N_p V^2 \quad\text{nPa}
-    \quad(\text{the factor 2 allows for about 4\% alpha particles}),\\
-  E_y &= -V B_z\times10^{-3} \quad\text{mV\,m}^{-1},\\
-  \beta &= \frac{\left(4.16\times10^{-5}\,T + 5.34\right) N_p}{B^2},\\
-  M_A &= \frac{V\sqrt{N_p}}{20\,B}.
-\end{align}
+\paragraph{Viewing angle.} For a point on the photosphere at heliocentric angle \(\theta\) from
+the sub-observer point, \(\mu = \cos\theta\). The limb cutoff excludes pixels with
+\(\mu < \mu_\mathrm{min}\) (default \(\mu_\mathrm{min} = 0.30\), \(\theta \approx \ang{72.5}\)).
 
-\paragraph{Storm class and G level.} The storm class follows \textcite{gonzalez1994} from the
-Dst minimum: weak (\(\leq -30\)~nT), moderate (\(\leq -50\)~nT), intense (\(\leq -100\)~nT) and
-super (\(\leq -250\)~nT). The NOAA G level follows from the Kp maximum as
-\(G = \lfloor \mathrm{Kp}\rfloor - 4\) for \(\mathrm{Kp}\geq5\) (G1 at Kp~5 to G5 at Kp~9)
-\parencite{noaascales}.
+\paragraph{Finite-distance pixel area.} A pixel subtending the solid angle \(\Delta\Omega\) at the
+observer, whose line of sight meets the sphere of radius \(R\) (\texttt{RSUN\_REF}) at distance
+\(d\) from an observer at distance \(D\) (\texttt{DSUN\_OBS}) from Sun center, covers the surface
+area
+\begin{equation}
+  \Delta A = \frac{d^2\,\Delta\Omega}{\mu}.
+\end{equation}
+
+\paragraph{Orthographic pixel area.} In the parallel-ray approximation, with \(R_p\) the solar
+radius in pixels,
+\begin{equation}
+  \Delta A = \frac{R^2}{R_p^2}\,\frac{1}{\mu}.
+\end{equation}
+
+\paragraph{Millionths of the solar hemisphere.}
+\begin{equation}
+  A_\mathrm{MSH} = \frac{A}{2\pi R^2}\times10^6, \qquad 1~\text{MSH}\approx3.05\times10^{6}~\text{km}^2 .
+\end{equation}
+
+\paragraph{Lengths.} Between two deprojected vertices with heliographic latitudes
+\(\varphi_1, \varphi_2\) and longitude difference \(\Delta\lambda\), the great-circle arc is
+\begin{equation}
+  s = R\,\arccos\!\left(\sin\varphi_1\sin\varphi_2 + \cos\varphi_1\cos\varphi_2\cos\Delta\lambda\right),
+\end{equation}
+and the length is the sum of the arcs.
+
+\paragraph{Differential rotation.} \gui{Track Frames} rotates shapes with the sidereal rate of
+\textcite{howard1990},
+\begin{equation}
+  \omega(\varphi) = A + B\sin^2\varphi + C\sin^4\varphi ,
+\end{equation}
+converted to a synodic rate for the observer.
+
+\paragraph{Sunspot thresholds.} With \(I_\mathrm{qs}(\mu)\) the quiet-Sun intensity fitted over the
+disk, a pixel is umbra if \(I/I_\mathrm{qs} < 0.6\) and penumbra if
+\(0.6 \le I/I_\mathrm{qs} < 0.9\) (defaults). A patch counts only if its darkest pixel is at
+least 0.10 below the penumbra level.
 
 \section{Three-dimensional CME models}
 

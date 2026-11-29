@@ -34,43 +34,14 @@ reset. Set them again, or apply a preset.
 Restart it and accept the offer to recover the autosave snapshot, or use \menu{File > Recover
 Last Session...}.
 
+\problem{An exported figure has the wrong format or the export fails.}
+The file is saved in the format chosen in the save dialog, and the name always ends in that
+format's extension (Section~\ref{sec:export-figure}). Version~3.3.0 fixed names taken from plot
+titles that contain a FITS file name, which earlier versions mistook for an extension.
+
 \problem{A save fails on Windows.}
 The proposed folder may not be writable (for example inside \file{C:\\Program Files}); choose
 another folder when asked.
-
-\problem{A project cannot be opened in version 3.1.}
-Projects saved by version~3.2 cannot be opened by version~3.1. Open them in version~3.2 or
-later, and keep a copy saved by version~3.1 if you still need it there.
-
-\problem{A linked project downloads its images again.}
-A project saved with \gui{Link data} refers to image files on this computer. If they were moved,
-or the download cache was cleared, the frames are fetched again from the archive. Save with
-\gui{Embed data} to take a project to another computer or to work offline.
-
-\problem{Part of a project did not open.}
-A part that cannot be read is skipped and named in a message; the rest of the project opens.
-Check that the linked images are still available, or reopen an embedded copy.
-
-\section{Event context and geomagnetic response}
-
-\problem{The Geomagnetic Response card asks to press Refresh.}
-\menu{Solar Events > Fetch Event Context Automatically} is off. Press \gui{Refresh}, or turn the
-option on.
-
-\problem{Some geomagnetic panels are empty or say "not yet published".}
-OMNI data appear a few weeks after observation. For recent days the solar wind and IMF come from
-DSCOVR or SWPC real-time L1 data, labelled \emph{L1, not time-shifted to the bow shock}; SYM-H
-and AE have no stand-in and appear once OMNI publishes them. GOES proton data may also be
-missing for the last few weeks.
-
-\problem{An event-strip lane is marked (!).}
-The catalog could not answer for part of the range yet, for example a CDAW month that has not
-been published or a DONKI request that failed. The reason is shown in the status bar, and the
-day is asked for again next time.
-
-\problem{The Event Figure shows GOES data of another event.}
-Fetched GOES and proton series belong to the event and range they were fetched for. After loading
-another file, press \gui{Fetch missing data} again.
 
 \section{Downloads and archives}
 
@@ -91,19 +62,22 @@ Enter a JSOC notify e-mail registered at
 \url{https://jsoc.stanford.edu/ajax/register_email.html} in the \gui{Data Source} card. Binned
 and cutout frame sizes require the JSOC source.
 
+\problem{A downloader server does not answer.}
+The error names the server and a \gui{Retry} button appears. The application never switches
+servers by itself; retry, or choose the other server in the \gui{Server:} selector
+(Section~\ref{sec:downloader-server}).
+
+\problem{The geomagnetic response or the event strip stays empty.}
+Check that \menu{Solar Events > Fetch Event Context Automatically} is ticked, or click
+\gui{Refresh} or \menu{Refresh Event Context}. Recent solar wind may come from L1 instead of
+OMNI, and recent SYM-H and AE may not be published yet. A lane marked (!) could not be fetched;
+the reason is in the status bar.
+
 \problem{The disk is filling up.}
 Empty the caches with the \gui{Clear Cache} buttons of the e-CALLISTO Downloader and the SunPy
 Explorer, or with \menu{Data > Reset All (clear cache \& defaults)} in Solar Image Analysis.
 
 \section{Solar Image Analysis and GCS fitting}
-
-\problem{Light Curve, Region Stats or processing levels are disabled.}
-JP2 quicklook frames are display images, not calibrated data, so the photometric tools are
-disabled for them. Load the same frames as a FITS product.
-
-\problem{A JSOC binned or cutout download seems stuck.}
-JSOC builds binned and cutout frames on request, which can take minutes; the progress bar shows a
-busy indicator with the reason meanwhile. \gui{Stop} cancels the wait.
 
 \problem{The PFSS card is disabled.}
 When running from source, install the \texttt{sunkit-magex} package; the card shows the command.
@@ -122,11 +96,42 @@ The direction is constrained only by at least four points in two views separated
 MP4 export needs FFmpeg, which is bundled with the installers. If it is unavailable, save a GIF
 instead.
 
+
+\problem{A length or area measurement is refused.}
+The header's solar radius (\texttt{RSUN\_REF}, \texttt{DSUN\_OBS}, \texttt{RSUN\_OBS}) is
+inconsistent, or the pixel size does not match the image size. The result card and the Details
+drawer give the reason (Section~\ref{sec:surface-geometry}). Exact 2\(\times\) or 4\(\times\)
+binning left in a stale header is corrected automatically.
+
+\problem{An area is marked partial.}
+Part of the shape lies beyond the limb cutoff or off the disk. Only the valid part is measured;
+the excluded pixels are tinted red. Lower the \gui{Limb cutoff} only with care.
+
+\problem{The threshold group is grayed out.}
+The frames are JP2 quicklooks, whose pixels are display values. Load FITS frames for intensity
+thresholds (Section~\ref{sec:solar-products}).
+
+\problem{Labels and the grid land on the wrong side of an HMI image.}
+Tick \gui{North Up} (Section~\ref{sec:north-up}). Projects saved before v3.3.0 reopen with their
+frames unrotated.
+
+\problem{Export Plot saved an empty image.}
+Versions before 3.3.0 could save only the background with hardware acceleration on. Version
+3.3.0 draws the plot again into the file (Section~\ref{sec:solar-movies}).
+
 \section{Installation}
 
 \problem{macOS reports that the application cannot be verified.}
 Open \menu{System Settings > Privacy \& Security} and click \gui{Open Anyway}, or Control-click
 the application and choose \gui{Open}.
+
+\problem{The Linux arm64 package does not install.}
+The full application's \texttt{arm64} package needs Ubuntu~24.04 or later (glibc~2.39). On older
+systems use Lite's \texttt{arm64} package (Section~\ref{sec:lite}).
+
+\problem{CME movies open in the web browser on Windows on ARM.}
+This is expected: PySide6 for Windows on ARM does not include Qt WebEngine, so the full
+application opens SOHO/LASCO catalog movies in the browser.
 
 \problem{The application does not start on Linux.}
 Install the package with \texttt{apt}, which also installs the required Qt/OpenGL libraries

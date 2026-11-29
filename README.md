@@ -73,13 +73,13 @@ GitHub pauses scheduled workflows in a public repository after 60 days without a
 | What | Where |
 |---|---|
 | Release downloads, sizes and SHA-256 checksums | `releases-verified.json` |
-| v3.2.0 highlights, v3.1.0 highlights, v3.1.2 and v3.1.1 fixes and notes | `lib/release-notes.ts`, full notes in `public/docs/release-notes/` |
-| Site constants (version, full/Lite tags, links, PDF name) | `lib/site.ts` |
+| Release highlights and fixes | `lib/release-notes.ts`, full notes in `public/docs/release-notes/` |
+| Site constants (version, shared release tag, links, PDF metadata) | `lib/site.ts` |
 | Tutorials | `lib/tutorials.ts` |
 | ecallistolib library overview, installation and Python examples | `app/ecallistolib/page.tsx` (based on the library’s v1.5.0 README and package metadata) |
 | Citation and BibTeX | `lib/citation.ts` |
 | Public sponsors (saved snapshot, refreshed at deploy time when configured) | `content/sponsors.json` |
-| User guide PDF | `public/docs/e-CALLISTO_FITS_Analyzer_User_Guide_v3.2.0.pdf` |
+| User guide PDF | `public/docs/e-CALLISTO_FITS_Analyzer_User_Guide_v3.3.0.pdf` |
 | User guide LaTeX source | `content/guide-source/` |
 | Web edition of the guide | `content/handbook.json` (generated) |
 | Guide figures (WebP) | `public/guide/figures/` (generated) |
@@ -91,15 +91,15 @@ The showcase movies use VP9 WebM and play inline, muted and looping, without nat
 ffmpeg -i example.mp4 -an -c:v libvpx-vp9 -crf 32 -b:v 0 -deadline good -cpu-used 2 -pix_fmt yuv420p public/showcase/example.webm
 ```
 
-The download links for both editions point to the shared GitHub release tag `v3.2.0`. `currentReleases` and `currentLiteReleases` in `lib/site.ts` identify that tag for Windows, Linux and macOS. `releases-verified.json` contains all six installers in one record, with their exact names, download URLs, byte sizes and SHA-256 digests from the GitHub release assets API (checked 2026-10-29). Both macOS editions support macOS 13 Ventura or later on Apple silicon; the rebuilt Mac installers have updated sizes and SHA-256 digests. The illustrated user guide is the v3.2.0 second edition: 196 pages, 22 chapters and 71 figures (`guidePdf` in `lib/site.ts`). Its web edition includes the Event Context and Geomagnetic Response chapter and the updated macOS 13 minimum requirement. The published PDF is preserved as supplied. The earlier v3.1.0 PDF is retained for existing download links.
+The download links for both editions use the shared GitHub release tag `v3.3.0`. `releases-verified.json` records all ten installers with their exact names, URLs, sizes and SHA-256 digests from the GitHub release assets API, checked 2026-11-29. Windows and Linux have x64 and ARM64 builds for both editions. Both macOS editions support macOS 13 Ventura or later on Apple silicon.
 
-### v3.2.0 and Analyzer Lite
+The v3.3.0 second edition of the user guide has 203 pages, 21 chapters and 74 figures. Its web edition includes solar-surface measurements, the FITS server selector and updated installation instructions. PDFs for v3.1.0 and v3.2.0 remain available at their original URLs.
 
-The home and download pages present the published v3.2.0 release and the Rust-based Analyzer Lite edition. `components/edition-comparison.tsx` compares the CALLISTO workflow with the full edition's solar imaging, CME and space-weather tools. `releaseHighlights` in `lib/release-notes.ts` supplies the highlights; `public/docs/release-notes/RELEASE_NOTES_v3.2.0.md` contains the published release notes.
+### v3.3.0 and Analyzer Lite
 
-`lib/downloads.ts` selects installers by operating system, architecture and edition, regardless of asset order. It supports legacy per-platform tags and shared tags, excludes prereleases, and shows an unavailable state if a matching installer is missing. Lite's installer names contain `-lite`; the full installers do not.
+The home and download pages present the full analyzer and the Rust-based Analyzer Lite. `releaseHighlights` in `lib/release-notes.ts` supplies the current highlights. The full notes are in `public/docs/release-notes/RELEASE_NOTES_v3.3.0.md`.
 
-The download page explains the project compatibility change: v3.1 radio projects open in v3.2.0, but projects saved in v3.2.0 cannot open in v3.1. The two v3.2.0 editions exchange projects and install side by side.
+`lib/downloads.ts` matches published installers by operating system, architecture and edition. The download page shows an unavailable state if a matching asset is missing and lists past shared and per-platform release tags.
 
 ### Updating the user guide
 
@@ -117,15 +117,13 @@ The web edition is generated from the LaTeX source with [Pandoc](https://pandoc.
 
 `verify-handbook.py` checks every chapter, cross-reference, anchor and figure, and that the PDF matches the published original. The deploy workflow runs it before building.
 
-The supplied v3.2.0 PDF and source contain one screenshot placeholder: the Geomagnetic Response sidebar card (`event-context/geomagnetic_card.png`). The web edition preserves that figure's caption and displays a text note. This is the only allowed missing screenshot in the converter and verifier; when the screenshot becomes available, convert it and remove the placeholder exceptions from both scripts.
-
 ### Publishing a new release
 
-For shared tags such as `v3.2.0`, retrieve the published release from `https://api.github.com/repos/SaanDev/e-Callisto_FITS_Analyzer/releases/tags/<tag>`. Confirm it is neither a draft nor a prerelease, then record the six published installers in one `releases-verified.json` entry using their exact asset metadata. Keep earlier records for the release history.
+For shared tags such as `v3.3.0`, retrieve the published release from `https://api.github.com/repos/SaanDev/e-Callisto_FITS_Analyzer/releases/tags/<tag>`. Confirm it is neither a draft nor a prerelease, then record the published installers in one `releases-verified.json` entry using their exact asset metadata. Keep earlier records for the release history.
 
-Update `version`, `liteVersion` and both platform tag maps in `lib/site.ts`, the package version, the highlights and the downloadable release notes. Keep the user guide version independent until a new guide is published. Run `npm run typecheck`, `npm run lint`, `python3 scripts/verify-handbook.py` and `npm run build`.
+Update `version` and `releaseDate` in `lib/site.ts`, the package version, the highlights and the downloadable release notes. Keep the user guide version independent until a new guide is published. Run `npm run typecheck`, `npm run lint`, `python3 scripts/verify-handbook.py` and `npm run build`.
 
-`scripts/prepare-release.py` is the legacy local-installer helper for per-platform tags. Do not use it unchanged for a shared six-installer release.
+`scripts/prepare-release.py` is the legacy local-installer helper for per-platform tags.
 
 ## License
 

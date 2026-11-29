@@ -3,13 +3,26 @@
 import { useSyncExternalStore } from 'react';
 import { Monitor, Terminal, Laptop, Download, ChevronRight, FileText } from 'lucide-react';
 import CopyButton from '@/components/copy-button';
-import { links, liteVersion, version } from '@/lib/site';
-import { getDownload, type Edition, type OS } from '@/lib/downloads';
+import { links } from '@/lib/site';
+import { getDownload, type Architecture, type Edition, type OS } from '@/lib/downloads';
 
-const platforms = [
-  { os: 'Windows' as OS, arch: 'Windows 10 or 11 · x64', ext: '.exe', Icon: Monitor, install: 'Run the installer and follow the setup wizard. It upgrades any earlier v3.x installation, including the v3.1.0 beta, in place.' },
-  { os: 'Linux' as OS, arch: 'Debian / Ubuntu · amd64', ext: '.deb', Icon: Terminal, install: 'Install with apt, then launch from your applications menu or with e-callisto-fits-analyzer.' },
-  { os: 'macOS' as OS, arch: 'macOS 13 Ventura or later · Apple silicon', ext: '.dmg', Icon: Laptop, install: 'Open the disk image and drag the app into Applications. Allow it once under Privacy & Security, as described below.' },
+const platforms: {
+  os: OS;
+  ext: string;
+  Icon: typeof Monitor;
+  builds: { architecture: Architecture; label: string; requirements: string; fullRequirements?: string }[];
+}[] = [
+  { os: 'Windows', ext: '.exe', Icon: Monitor, builds: [
+    { architecture: 'x64', label: 'x64', requirements: 'Windows 10 or 11' },
+    { architecture: 'arm64', label: 'ARM64', requirements: 'Windows 11 on ARM' },
+  ] },
+  { os: 'Linux', ext: '.deb', Icon: Terminal, builds: [
+    { architecture: 'x64', label: 'x64', requirements: 'Debian / Ubuntu (amd64)' },
+    { architecture: 'arm64', label: 'ARM64', requirements: 'Debian / Ubuntu (arm64)', fullRequirements: 'Ubuntu 24.04 or later (glibc 2.39+)' },
+  ] },
+  { os: 'macOS', ext: '.dmg', Icon: Laptop, builds: [
+    { architecture: 'arm64', label: 'Apple silicon', requirements: 'macOS 13 Ventura or later' },
+  ] },
 ];
 
 function detectOS(): OS | null {
@@ -28,34 +41,37 @@ const noSubscription = () => () => {};
 export default function DownloadCards({ edition = 'full' }: { edition?: Edition }) {
   // The visitor's platform is only known in the browser; the static HTML has none.
   const os = useSyncExternalStore(noSubscription, detectOS, () => null);
+  const product = edition === 'lite' ? 'Analyzer Lite' : 'full analyzer';
 
   return <div className="download-grid">
     {platforms.map((p, i) => {
-      const download = getDownload(p.os, edition);
-      if (!download) return <article key={p.os} className="download-card" data-reveal>
-        <div className="platform-head"><span className="card-icon"><p.Icon size={24} /></span><div><h3>{p.os}</h3><p>{p.arch}</p></div></div>
-        <span className="tag pending-release">{edition === 'lite' ? `v${liteVersion}` : `v${version}`} · Unavailable</span>
-        <p className="install">No verified installer is listed for this platform. Check GitHub releases for available packages.</p>
-        <a className="release-link" href={links.releases} target="_blank" rel="noreferrer"><FileText size={15} />Check GitHub releases</a>
-      </article>;
-      const { release, file } = download;
-      const digest = file.digest.replace('sha256:', '');
       const recommended = os === p.os;
+      const builds = p.builds.map(build => ({ ...build, download: getDownload(p.os, edition, build.architecture) }));
+      const releaseUrl = builds.find(build => build.download)?.download?.release.url ?? links.releases;
       return <article key={p.os} className={'download-card spotlight' + (recommended ? ' recommended' : '')} data-reveal style={{ '--delay': `${i * 90}ms` } as React.CSSProperties}>
-        {recommended && <span className="recommended-badge">Recommended for your system</span>}
+        {recommended && <span className="recommended-badge">Your operating system</span>}
         <div className="platform-head">
           <span className="card-icon"><p.Icon size={24} /></span>
-          <div><h3>{p.os}</h3><p>{p.arch}</p></div>
+          <h3>{p.os}</h3>
         </div>
-        <a className={'button ' + (recommended || !os ? 'primary' : '')} href={file.browser_download_url} aria-label={`Download ${edition === 'lite' ? 'Analyzer Lite' : 'full analyzer'} for ${p.os}`}><Download size={17} />Download {edition === 'lite' ? 'Lite ' : ''}{p.ext}</a>
-        <div className="download-meta"><span>{release.tag.split('(')[0]}{edition === 'lite' ? ' Lite' : ''} · {(file.size / 1e6).toFixed(0)} MB</span><span>Hosted on GitHub</span></div>
-        <p className="install">{edition === 'lite' ? ({ Windows: 'Run the Lite setup wizard. It installs alongside the full analyzer.', Linux: <>Install with <code>sudo apt install ./{file.name}</code>, then launch <code>e-callisto-fits-analyzer-lite</code>.</>, macOS: 'Open the disk image and drag Analyzer Lite into Applications. Allow it once under Privacy & Security, as described below.' }[p.os]) : p.install}</p>
-        <details className="checksum">
-          <summary><ChevronRight size={14} />SHA-256 checksum</summary>
-          <pre>{digest}</pre>
-          <CopyButton text={digest} label="Copy checksum" />
-        </details>
-        <a className="release-link" href={release.url} target="_blank" rel="noreferrer"><FileText size={15} />{p.os} release on GitHub</a>
+        {builds.map(({ architecture, label, requirements, fullRequirements, download }) => {
+          const file = download?.file;
+          const digest = file?.digest.replace('sha256:', '');
+          return <div className="download-build" key={architecture}>
+            <h4>{label}</h4>
+            <p>{edition === 'full' ? fullRequirements ?? requirements : requirements}</p>
+            {file && digest ? <>
+              <a className={'button' + (recommended || !os ? ' primary' : '')} href={file.browser_download_url} aria-label={`Download ${product} for ${p.os} (${label})`}><Download size={17} />Download {label} {p.ext}</a>
+              <p className="download-meta">{(file.size / 1e6).toFixed(0)} MB</p>
+              <details className="checksum">
+                <summary><ChevronRight size={14} />SHA-256 checksum<span className="sr-only"> for {label}</span></summary>
+                <pre>{digest}</pre>
+                <CopyButton text={digest} label="Copy checksum" />
+              </details>
+            </> : <p className="download-meta">Installer unavailable</p>}
+          </div>;
+        })}
+        <a className="release-link" href={releaseUrl} target="_blank" rel="noreferrer"><FileText size={15} />Release on GitHub</a>
       </article>;
     })}
   </div>;

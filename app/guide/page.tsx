@@ -10,7 +10,7 @@ import { guidePdf } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: `User guide · v${guidePdf.version}`,
-  description: `Read the e-CALLISTO FITS Analyzer v${guidePdf.version} user guide for radio FITS processing, burst analysis, event context, geomagnetic response, solar imaging and GCS fitting.`,
+  description: `Read the e-CALLISTO FITS Analyzer v${guidePdf.version} user guide for installation, FITS processing, solar-surface measurements, event context and GCS fitting.`,
   path: '/guide/',
 });
 
@@ -27,7 +27,7 @@ export default function Guide() {
           <span className="eyebrow">One book. Two ways to read.</span>
           <h2>Explore a chapter. Or keep a copy.</h2>
           <p>Browse the searchable web edition with every screenshot, table, equation and reference, or download the original illustrated PDF for offline reading and printing.</p>
-          <p>New in this edition: <Link className="text-link" href="/guide/event-context/">Event Context and Geomagnetic Response</Link>, including the Event Context Strip and Event Figure Composer, plus updated project reports, archive options and Analyzer Lite guidance.</p>
+          <p>The v{guidePdf.version} guide covers <Link className="text-link" href="/guide/solar-measurements/#sec:surface">solar-surface measurements</Link>, <Link className="text-link" href="/guide/downloader/">the choice of FITS servers</Link> and <Link className="text-link" href="/guide/installation/">x64 and ARM64 installation</Link>.</p>
           <GuidePdf />
         </div>
         <div data-reveal="scale" style={{ '--delay': '120ms' } as React.CSSProperties}><HandbookCover /></div>

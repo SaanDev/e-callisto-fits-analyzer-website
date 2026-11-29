@@ -4,7 +4,7 @@
 \index{FITS Downloader}\index{e-CALLISTO archive}
 
 The e-CALLISTO FITS Downloader retrieves FITS files directly from the e-CALLISTO data
-archive. Open it with the \gui{Download} toolbar tool, \menu{Download > Launch FITS
+archive, or from the Astrodoncel data server. Open it with the \gui{Download} toolbar tool, \menu{Download > Launch FITS
 Downloader}, or \menu{Solar Events > Radio Bursts > e-CALLISTO}.
 
 The window has four tabs --- \gui{Single Station}\index{FITS Downloader!Single Station}, \gui{Multi-Station Event}\index{FITS Downloader!Multi-Station Event},
@@ -12,6 +12,38 @@ The window has four tabs --- \gui{Single Station}\index{FITS Downloader!Single S
 lists are read from the archive whenever a date changes, so they offer only the stations
 that have data on the chosen UTC days; a line under the date reports how many, for example
 \gui{42 stations have data on 2026-10-04 (UTC)}.
+
+\section{Choosing the server}
+\label{sec:downloader-server}
+\index{FITS Downloader!server}\index{Astrodoncel}
+
+The \gui{Server:} selector above the tabs (Figure~\ref{fig:downloader-server}) chooses where every
+tab finds and downloads FITS files:
+\begin{description}
+  \item[e-CALLISTO] the e-CALLISTO archive at FHNW, Switzerland (the default);
+  \item[Astrodoncel] the Astrodoncel e-CALLISTO data server, hosted by the University of Alcalá, Spain.
+\end{description}
+The choice is remembered for the next session. Changing it keeps your dates and time windows,
+clears the results found on the previous server and reloads the station lists; nothing is
+searched until you ask, and a station you had chosen stays selected if the new server has it.
+The selector is locked while a search, download, preview or overview is running. The
+\gui{Burst List} catalog (Section~\ref{sec:burst-list}) keeps its own source; only its FITS
+search follows the selector.
+
+\screenshot{downloader/server_selector}{The \gui{Server:} selector of the downloader, open above the tabs.}{fig:downloader-server}{The top of the e-CALLISTO FITS Downloader window with the Server: drop-down open, showing e-CALLISTO and Astrodoncel above the Single Station, Multi-Station Event, Spectral Overview and Burst List tabs. If you can, take a second capture (or crop) after a request to the selected server has failed, so that the error line naming the server and the Retry button are visible beside the selector.}
+
+When the selected server fails, the error names it and a \gui{Retry} button appears beside the
+selector. The application never switches servers by itself: retry, or choose the other server
+yourself. An open preview names the server its files came from.
+
+\begin{note}
+  A file of the same name on both servers is cached separately; files downloaded from
+  Astrodoncel are kept under \file{sources/astrodoncel} in the cache folder. Every new download
+  is checked to be a complete, readable FITS file before it is cached. Extending the timeline of
+  an imported observation (Section~\ref{sec:timeline}) continues on the server the observation
+  came from; a file saved to your own folder carries no server information, so its timeline
+  uses e-CALLISTO.
+\end{note}
 
 \section{Common features}
 
@@ -66,11 +98,6 @@ station for a complete UTC day.
 When several files are ticked, the downloader determines whether they can be combined in
 time, in frequency or in both, using the rules of Section~\ref{sec:combine-rules}. Files that
 cannot be combined are reported with an explanation (Figure~\ref{fig:combine-error}).
-
-Choosing a date, or selecting a file in the list, also sets the event time of the
-Geomagnetic Response and the event-context tools in the main window (the selected day, or the
-file's start time), so the geomagnetic response of a day can be inspected before anything is
-downloaded (Section~\ref{sec:event-time}).
 
 \section{Multi-Station Event}
 \label{sec:multi-station-event}
@@ -150,8 +177,7 @@ The event table lists the start and end time (UTC), type, number of stations, an
 observatories and remarks of each matching event, with a count such as
 \gui{1 of 2 events match the filters}. Hovering over a row shows the original catalog
 record and its source URL. Missing periods, source notices and loading errors are reported
-below the table. Selecting a burst sets the event time of the Geomagnetic Response
-(Section~\ref{sec:event-time}).
+below the table.
 
 \procedure{2.~Preview or import FITS}
 \begin{description}

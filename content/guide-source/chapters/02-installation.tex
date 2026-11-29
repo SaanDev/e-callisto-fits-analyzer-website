@@ -3,20 +3,36 @@
 \label{ch:installation}
 \index{installation}
 
-Native installers are available for Windows, macOS and Linux. Each bundles the
-application with everything it needs to run, including the Python runtime and all
-scientific libraries, so no separate Python installation is required. Installers can be
-downloaded from the official website, \url{https://ecallistoanalyzer.org}, from the
-e-CALLISTO software page, \url{https://www.e-callisto.org/Software/Callisto-Software.html},
-or from the project's GitHub releases page,
+Native installers are available for Windows, macOS and Linux, on x64 and on ARM processors.
+Each bundles the application with everything it needs to run, including the Python runtime and
+all scientific libraries, so no separate Python installation is required. Installers can be
+downloaded from the official website, \url{https://ecallistoanalyzer.org}, from the e-CALLISTO
+software page, \url{https://www.e-callisto.org/Software/Callisto-Software.html}, or from the
+project's GitHub releases page,
 \url{https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases}.
 
-\begin{note}[Full application and Lite]
-  \index{Lite edition}Each release also carries \emph{e-CALLISTO FITS Analyzer Lite}, a
-  separate, lighter application that contains only the radio analysis. Its installers have
-  \file{-lite} in their names. This guide describes the full application: download the
-  installer \emph{without} \file{-lite}. The two can be installed side by side.
-\end{note}
+Each version is published under a single release tag (for example \texttt{v3.3.0}) that carries
+every installer, for the full application and for the smaller \appname{} Lite
+(Section~\ref{sec:lite}). Table~\ref{tab:installers} lists the files; installers with
+\texttt{-lite} in their names are for Lite.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Installers of version \appversion.}
+  \label{tab:installers}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}P{0.25\linewidth}L@{}}
+    \toprule
+    \thead{Platform} & \thead{Full application / Lite} \\
+    \midrule
+    Windows 10 / 11 (x64) & \file{e-CALLISTO_FITS_Analyzer_v3.3.0_Setup.exe}\newline \file{e-CALLISTO_FITS_Analyzer_v3.3.0-lite_Setup.exe} \\
+    Windows 11 on ARM (ARM64) & \file{e-CALLISTO_FITS_Analyzer_v3.3.0_arm64_Setup.exe}\newline \file{e-CALLISTO_FITS_Analyzer_v3.3.0-lite_arm64_Setup.exe} \\
+    macOS (Apple silicon) & \file{e-callisto-fits-analyzer_3.3.0_macOS_arm64.dmg}\newline \file{e-callisto-fits-analyzer_3.3.0-lite_macOS_arm64.dmg} \\
+    Linux x64 (\texttt{amd64}) & \file{e-callisto-fits-analyzer_3.3.0_amd64.deb}\newline \file{e-callisto-fits-analyzer_3.3.0-lite_amd64.deb} \\
+    Linux ARM (\texttt{arm64}) & \file{e-callisto-fits-analyzer_3.3.0_arm64.deb}\newline \file{e-callisto-fits-analyzer_3.3.0-lite_arm64.deb} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{System requirements}
 \label{sec:requirements}
@@ -30,21 +46,24 @@ or from the project's GitHub releases page,
     \toprule
     \thead{Item} & \thead{Requirement} \\
     \midrule
-    Windows & 64-bit Windows able to run x64 applications. Installation needs administrator approval. \\
+    Windows & Windows 10 or 11 on x64, or Windows 11 on ARM (ARM64), which has a native installer of its own. Installation needs administrator approval. \\
     macOS & macOS~13 (Ventura) or later on a Mac with Apple silicon (arm64). \\
-    Linux & Debian, Ubuntu or a derivative on 64-bit x86 (\texttt{amd64}), with the Qt/OpenGL runtime libraries \texttt{libgl1}, \texttt{libegl1}, \texttt{libxkbcommon-x11-0} and \texttt{libxcb-cursor0} (installed automatically by \texttt{apt}). \\
+    Linux & Debian, Ubuntu or a derivative on 64-bit x86 (\texttt{amd64}) or ARM (\texttt{arm64}), with the Qt/OpenGL runtime libraries \texttt{libgl1}, \texttt{libegl1}, \texttt{libxkbcommon-x11-0} and \texttt{libxcb-cursor0} (installed automatically by \texttt{apt}). The full application's \texttt{arm64} package needs Ubuntu~24.04 or later (glibc~2.39). \\
     Disk space & About 3~GB for the application, plus space for the download caches. Solar image sequences can occupy several gigabytes. \\
     Display & 1280~\(\times\)~800 pixels or larger. A resolution of at least 1440~\(\times\)~900 is recommended for the Solar Image Analysis and GCS CME Fitting windows. \\
-    Network & Required for the downloaders, archive searches, context viewers, the geomagnetic response and event catalogs, update checks and bug reports. Local files, saved projects (including embedded ones) and cached downloads can be analyzed offline. \\
+    Network & Required for the downloaders, archive searches, context viewers, update checks and bug reports. Local files, saved projects and cached downloads can be analyzed offline. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \section{Installing on Windows}
+\label{sec:install-windows}
 \index{installation!Windows}
 
 \begin{steps}
-  \item Download the installer, \file{e-CALLISTO_FITS_Analyzer_v3.2.0_Setup.exe}.
+  \item Download the installer for your processor: \file{e-CALLISTO_FITS_Analyzer_v3.3.0_Setup.exe}
+    for x64 PCs, or \file{e-CALLISTO_FITS_Analyzer_v3.3.0_arm64_Setup.exe} for Windows~11 PCs
+    with an ARM processor.
   \item Run the installer and approve the Windows administrator prompt.
   \item Follow the installation steps. The installer can optionally create a desktop
     shortcut.
@@ -56,38 +75,69 @@ or from the project's GitHub releases page,
   inside \file{C:\\Program Files} --- the application asks you to choose another folder.
 \end{note}
 
+\procedure{Windows on ARM}
+\index{installation!Windows on ARM}\index{ARM64}
+The ARM64 installer runs the application natively instead of under x64 emulation. It installs
+over an x64 copy of the same edition, keeping its folder and settings. Everything works as on
+x64 with one exception: in the full application, CME movies from the SOHO/LASCO CME catalog
+(Section~\ref{sec:lasco-catalog}) open in your web browser instead of the application's movie
+window, because PySide6 for Windows on ARM does not include Qt WebEngine.
+
 \section{Installing on macOS}
 \index{installation!macOS}
 
 \begin{steps}
-  \item Download the disk image, \file{e-callisto-fits-analyzer_3.2.0_macOS_arm64.dmg}.
-  \item Quit any running instance of the application.
-  \item Open the disk image and drag the application to the \file{Applications} folder,
-    replacing the previous version if asked.
+  \item Download the disk image (\file{.dmg}) for Apple silicon (arm64).
+  \item Open the disk image and drag the application to the \file{Applications} folder.
   \item Eject the disk image and start the application from \file{Applications} or
     Launchpad.
 \end{steps}
 
 \begin{note}
-  The macOS application is not notarized, so macOS blocks it the first time it opens. Try to
-  open the application, close the warning, then open \menu{System Settings > Privacy \&
-  Security} and click \gui{Open Anyway}\index{installation!macOS security prompt} next to
-  the message about the \appname{}, and confirm with your password. On macOS~13 and~14,
-  you can also Control-click the application in \file{Applications}, choose \gui{Open}
-  and confirm. macOS remembers the
-  choice, so this is needed only once for each installed version.
+  If macOS reports on first launch that the application cannot be opened because its
+  developer cannot be verified, open \menu{System Settings > Privacy \& Security} and
+  click \gui{Open Anyway}\index{installation!macOS security prompt} for the \appname{}, or Control-click the application in Finder
+  and choose \gui{Open}. This is needed only once.
 \end{note}
 
 \section{Installing on Linux}
 \index{installation!Linux}
 
-Download the Debian package and install it from a terminal in the download folder:
+Download the Debian package for your processor, \texttt{amd64} for 64-bit x86 or
+\texttt{arm64} for ARM (an ARM server, a Raspberry~Pi with a 64-bit operating system, or a
+virtual machine on an Apple silicon Mac), and install it from a terminal in the download folder:
 \begin{center}
-  \texttt{sudo apt install ./e-callisto-fits-analyzer\_3.2.0\_amd64.deb}
+  \texttt{sudo apt install ./e-callisto-fits-analyzer\_<version>\_<arch>.deb}
 \end{center}
 The package installs a desktop entry, so the application appears in the desktop
 environment's application menu. Using \texttt{apt} rather than \texttt{dpkg} also installs
-any missing runtime libraries.
+any missing runtime libraries. The full application's \texttt{arm64} package needs Ubuntu~24.04
+or later, because PySide6, the application's Qt library, is published for Linux ARM64 only for
+glibc~2.39 and newer; Lite's \texttt{arm64} package has no such limit.
+
+\section{\appname{} Lite}
+\label{sec:lite}
+\index{Lite edition}
+
+\appname{} Lite is the radio part of the application, rewritten in Rust as a small, fast
+program with the same user interface. It covers everything for e-CALLISTO radio data: opening and
+combining FITS files, the timeline, background subtraction, RFI cleaning and noise clipping,
+light curves, drift rates, annotations, maximum intensities, burst analysis and Type~II
+band-splitting, the e-CALLISTO and Learmonth downloaders (with the same server choice,
+Section~\ref{sec:downloader-server}), the burst list, multi-station comparison, batch
+processing, figure export and the project report. Solar Image Analysis, GCS fitting and the
+solar-event viewers are only in the full application.
+\begin{itemize}
+  \item Lite opens full-application \file{.efaproj} projects and saves projects that the full
+    application opens.
+  \item It draws with the GPU where there is one and falls back to software drawing on old
+    drivers, remote desktops and virtual machines, so it runs on old and low-end PCs.
+  \item It installs side by side with the full application, with its own folder, shortcuts and
+    settings. On its first start it takes over the full application's theme, presets, recent
+    files and downloader server.
+\end{itemize}
+Lite is released with every version of the full application, as v3.3.0-lite for version
+\appversion. This guide describes the full application.
 
 \section{Running from source}
 \label{sec:from-source}
@@ -116,24 +166,17 @@ for example \gui{Updates: up to date} (Section~\ref{sec:updates}).
 If the previous session ended unexpectedly while it had unsaved work, the application
 offers to recover the latest autosave snapshot (Section~\ref{sec:autosave}).
 
-With \menu{Solar Events > Fetch Event Context Automatically} on (the default), loading data
-also fetches the event's geomagnetic response and, when the Event Context Strip is shown, the
-event catalogs (Section~\ref{sec:event-time}). Turn it off if you prefer that nothing is
-downloaded on your behalf.
-
 The application remembers your preferences between sessions, including the theme and
 rendering mode, which sidebar sections are expanded, the frequency-axis scale, the recent
-files and projects, processing and display-range presets, the Event Context Strip and its
-sources, automatic event-context fetching, the Geomagnetic Response panels, and the JSOC\index{JSOC}
-e-mail address and download product used by Solar Image Analysis.
+files and projects, processing and display-range presets, and the JSOC\index{JSOC} e-mail address used
+by Solar Image Analysis.
 
 \section{Updating and uninstalling}
 
 Use \menu{About > Check for Updates...}\index{updates!check} to look for a newer version; if one exists, the
 installer can be downloaded from within the application (Section~\ref{sec:updates}).
-Installing a new version over an existing one keeps your preferences. Before saving an
-existing project in a new version, check the compatibility notes of that version: projects
-saved by version~3.2.0 cannot be opened by version~3.1.
+Installing a new version over an existing one keeps your preferences; each installer upgrades
+an existing installation of the same edition in place.
 
 To uninstall, use \menu{Settings > Apps} on Windows, move the application from
 \file{Applications} to the Trash on macOS, or run

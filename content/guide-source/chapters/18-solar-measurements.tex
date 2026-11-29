@@ -1,0 +1,405 @@
+%% Chapter 18 ----------------------------------------------------------------
+\chapter{Measurements and CME Kinematics}
+\label{ch:solar-measurements}
+\index{measurement tools}\index{CME kinematics}
+
+The Measure toolbar above the image provides click-driven tools for distances, intensity
+profiles, lengths and areas on the solar surface, region statistics and CME tracking. Two tabs
+to the right of the image collect the results: \gui{CME Tracking} holds the measurements of a
+sequence and fits their kinematics, and \gui{Surface} holds the length and area measurements
+(Section~\ref{sec:surface}).
+
+\section{Enabling the tools}
+
+Tick \gui{Measurements}\index{measurement tools!enabling} in the Measure toolbar to enable the tools; the \gui{CME Tracking}
+and \gui{Surface} tabs become available at the same time. The tab beside the image follows the
+tool picked last: \gui{Length} and \gui{Area} show the \gui{Surface} tab, \gui{Track CME} and
+\gui{Circle Fit} the \gui{CME Tracking} tab. One tool is active at a time. A right-click or \kbd{Esc}
+cancels a pick in progress without leaving the tool. Results are shown in the status line and
+appended to the Details drawer\index{Solar Image Analysis!Details drawer}. \gui{Pan / Zoom}\index{Solar Image Analysis!pan and zoom}, at the right of the toolbar, enables
+dragging and scroll-wheel zooming of the image; the zoom is kept while the movie plays, and
+unticking it returns to the full frame. \gui{North Up}\index{North Up}, beside it, turns frames that are stored
+rotated so that solar north is up (Section~\ref{sec:north-up}).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Tools of the Measure toolbar.}
+  \label{tab:measure-tools}
+  \small
+  \begin{tabularx}{\linewidth}{@{}P{0.17\linewidth}L@{}}
+    \toprule
+    \thead{Tool} & \thead{What it does} \\
+    \midrule
+    \gui{Ruler}\index{measurement tools!ruler} & Two clicks give the plane-of-sky distance in arcseconds, \(R_\odot\) and Mm, and the position angle (measured from north toward east). \\
+    \gui{Profile}\index{measurement tools!profile} & Two clicks plot the intensity along the cut, for example across a loop, a filament or a CME front, in the \gui{Intensity Profile} window. \\
+    \gui{Length}\index{measurement tools!length} & Clicks along a feature, finished with a double-click, give its length over the solar surface, corrected for foreshortening (Section~\ref{sec:surface-length}). \\
+    \gui{Area}\index{measurement tools!area} & A polygon, lasso, ellipse or rectangle gives the area of a sunspot, arcade or other region in MSH, corrected for foreshortening, optionally with an intensity threshold (Section~\ref{sec:surface-area}). \\
+    \gui{Region Stats}\index{measurement tools!region statistics} & Summarizes the crop rectangle: pixel count, mean, median, minimum, maximum, standard deviation and intensity-weighted centroid (arcsec). Enable \gui{Rectangle crop}\index{crop!rectangle} first to choose the region. \\
+    \gui{Track CME}\index{Track CME} & One click per frame on the leading edge of a CME. The height is its distance from disk center. Best for limb events. \\
+    \gui{Circle Fit}\index{circle fit} & Three or more clicks along a circular front per frame. Best for eruptions near disk center. \\
+    \gui{Clear} & Resets every measurement: picks, circles, table and overlays. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The 3-D reconstruction of CMEs from several viewpoints is performed in the separate GCS CME
+Fitting window (Part~VI), opened from \menu{Analysis > GCS CME Fitting…}.
+
+\section{Tracking a CME}
+\label{sec:track-cme}
+\index{Track CME}
+
+\gui{Track CME} measures a height--time profile with one click per frame
+(Figure~\ref{fig:track-cme}).
+\begin{steps}
+  \item Go to the first frame in which the CME front is visible.
+  \item Select \gui{Track CME} and click the leading edge. The pick is added to the tracking
+    table and, with \gui{Auto-advance frame after each pick}\index{Track CME!auto-advance} ticked (the default), the next
+    frame is shown.
+  \item Repeat on each frame, then choose the fit order and click \gui{Fit Height–Time}\index{height--time fit}.
+\end{steps}
+The height is the plane-of-sky distance of the clicked point from Sun center in \(R_\odot\);
+the position angle (PA) is recorded with it. The tool works on any imager --- EUVI, AIA,
+SUVI, COR, LASCO and HI. Clicking again on a frame replaces its pick.
+
+\screenshot{solar/track_cme}{CME tracking with the height--time graph in the tracking panel.}{fig:track-cme}{A LASCO C2 running-difference frame with leading-edge picks, and the CME tracking panel showing the table, the height–time plot with a quadratic fit, and the speed/acceleration text.}
+
+\section{Fitting a circle to a CME front}
+\label{sec:circle-fit}
+\index{circle fit}
+
+For eruptions near disk center the front expands as a growing dome rather than moving
+outwards from the limb, and a single leading-edge click has no well-defined origin. \gui{Circle
+Fit} models the CME as a uniformly expanding sphere resting on the solar surface
+(Figure~\ref{fig:circle-fit}).
+\begin{steps}
+  \item Select \gui{Circle Fit} and click three or more points along the visible front. The
+    least-squares circle is drawn from the third click and tightens with each further point.
+  \item Click \gui{Commit Circle}\index{circle fit!commit} (\kbd{Ctrl+Return}). The frame's result is added to the table
+    and the next frame is shown.
+  \item Repeat on each frame, then click \gui{Fit Height–Time}.
+\end{steps}
+Each row gives the height \(h = 1\,R_\odot + 2r\), where \(r\) is the fitted radius (the
+sphere's top is one diameter above the surface), the radius in \(R_\odot\), the position angle
+of the center and the number of points. The fit residual, the center and the leading-edge
+distance from disk center appear in the row's tooltip. Re-committing a frame replaces its
+entry.
+\begin{itemize}
+  \item Click a wide arc. A short arc is fitted, but it constrains the radius very weakly, and
+    the panel warns when the arc spans less than about 30°.
+  \item \gui{Lock centre}\index{circle fit!lock center} freezes the center at its current fitted value so that later frames
+    fit the radius alone. Use it once the dome has stopped drifting.
+\end{itemize}
+The fit uses Taubin\index{circle fit!Taubin method}'s method \parencite{taubin1991}, which is not biased toward small radii on
+partial arcs, and works in helioprojective arcseconds so that the front remains a circle when
+the plate scale differs between the axes.
+
+\screenshot{solar/circle_fit}{Circle fitting of an on-disk CME front.}{fig:circle-fit}{An AIA or EUVI difference image of a disk-center eruption with clicked points and the fitted circle, and the tracking panel showing circle-fit rows, the Lock centre and Commit Circle controls.}
+
+\section{The CME Tracking tab}
+\label{sec:tracking-panel}
+\index{tracking panel}
+
+The \gui{CME Tracking} tab shows the measurements of the active CME tool:
+\begin{description}
+  \item[Table] for \gui{Track CME}: \gui{Time (UT)}, \gui{t (s)} since the first pick,
+    \gui{Height (R☉)} and \gui{PA (°)}; for \gui{Circle Fit}: additionally \gui{Radius (R☉)}
+    and the number of points \gui{N}.
+  \item[Height--time graph] the measured heights against time, with the live fit.
+  \item[Fit] the polynomial order: \gui{Linear}\index{height--time fit!order}, \gui{Quadratic} or \gui{Cubic}. Changing it
+    refits the points already in the graph.
+  \item[Fit Height–Time] fits the points and reports the speed and acceleration below the
+    graph.
+  \item[Clear Picks / Clear Circles] removes the measurements of the active tool.
+  \item[Export] \gui{Table as CSV…}, or \gui{Graph (PNG, PDF, EPS, SVG, TIFF, JPG)…} drawn in
+    light mode and the OriginPro style.
+\end{description}
+
+\begin{background}[Background: height--time fits]
+  \begin{description}
+    \item[Linear] \(h = h_0 + v t\): one plane-of-sky speed for the whole track. The
+      acceleration is taken from a companion quadratic fit, as in the CDAW\index{CDAW} CME catalog.
+    \item[Quadratic] \(h = h_0 + v_0 t + \tfrac12 a t^2\): constant acceleration, with the
+      speed reported at the first and last frame.
+    \item[Cubic] adds a constant jerk, with the speed and acceleration reported at both ends.
+  \end{description}
+  Every value carries a \(1\sigma\) uncertainty propagated from the fit covariance, so the
+  correlations between the polynomial terms are included. A fit of degree \(n\) needs \(n+1\)
+  points, and \(n+2\) before an uncertainty can be estimated; with fewer points the value is
+  shown without an error rather than with a misleading zero. Heights from \gui{Track CME} are
+  plane-of-sky distances, so the derived speeds generally underestimate the true radial
+  speed; \gui{Circle Fit} heights rely on the assumption of a sphere expanding from the
+  surface.
+\end{background}
+
+The measurements --- picks, circles, the lock state and the fit order --- are saved in the
+\file{.efaproj}\index{efaproj@.efaproj file} project (Section~\ref{sec:solar-project}).
+
+% ---------------------------------------------------------------------------
+\section{Lengths and areas on the solar surface}
+\label{sec:surface}
+\index{surface measurements}\index{Surface tab}
+
+The \gui{Length}\index{measurement tools!length} and \gui{Area}\index{measurement tools!area}
+tools measure features on the solar disk --- filaments, loops, sunspots, plage and post-flare
+arcades --- as they are on the Sun rather than as they appear on the image. Each pixel is put
+back on the solar sphere, so a feature near the limb measures what it would at disk center.
+The tools work on any on-disk image with a world coordinate system (WCS): SDO/AIA and HMI,
+SOHO/EIT, STEREO/EUVI and GOES/SUVI. Their settings, the live result, the table of recorded
+measurements and a graph of a feature over time are in the \gui{Surface} tab beside
+\gui{CME Tracking} (Figure~\ref{fig:surface-tab}).
+
+\screenshot{surface/surface_tab_overview}{The \gui{Surface} tab beside an HMI continuum image with a sunspot outlined by the \gui{Area} tool.}{fig:surface-tab}{Solar Image Analysis with an SDO/HMI continuum (Intensitygram) sequence loaded, Measurements ticked and the Area tool active. A sunspot group is outlined with a polygon and the Sunspot only threshold is on, so umbra and penumbra pixels are tinted. The Surface tab on the right shows, from top to bottom, the hint line, the Values selector, the Shape row with Undo Point / Finish / Clear Shape, the Threshold and Area method groups, the result card, the table with a few recorded rows, the Rotate shapes with the Sun when tracking check box, the time-series graph and the Record / Track Frames / Table buttons. Add numbered callouts: 1 Length and Area tools in the Measure toolbar, 2 North Up, 3 Surface tab, 4 Values selector, 5 Shape and drawing buttons, 6 Threshold group, 7 Area method group, 8 result card, 9 table, 10 time-series graph, 11 Record / Track Frames / Table.}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Parts of the \gui{Surface} tab.}
+  \label{tab:surface-tab}
+  \small
+  \begin{tabularx}{\linewidth}{@{}cP{0.24\linewidth}L@{}}
+    \toprule
+    \thead{No.} & \thead{Part} & \thead{Description} \\
+    \midrule
+    \callout{1} & \gui{Length}, \gui{Area} & The two surface tools in the Measure toolbar, between \gui{Profile} and \gui{Region Stats}. \\
+    \callout{2} & \gui{North Up} & Turns rotated frames north up (Section~\ref{sec:north-up}). \\
+    \callout{3} & \gui{Surface} tab & Settings, result, table and graph of the surface tools. \\
+    \callout{4} & \gui{Values} & \gui{Corrected for curvature} or \gui{As seen (uncorrected)} (Section~\ref{sec:surface-values}). \\
+    \callout{5} & \gui{Shape}, \gui{Undo Point}, \gui{Finish}, \gui{Clear Shape} & How the \gui{Area} tool draws, and the editing of the shape in progress. \\
+    \callout{6} & \gui{Threshold · fraction of quiet Sun} & Which pixels inside an area are measured (Section~\ref{sec:surface-threshold}). \\
+    \callout{7} & \gui{Area method} & Geometry, limb cutoff and boundary sampling (Section~\ref{sec:surface-method}). \\
+    \callout{8} & Result card & The live result of the shape on the frame shown (Section~\ref{sec:surface-result}). \\
+    \callout{9} & Table & The recorded measurements, one row per feature and frame. \\
+    \callout{10} & Graph & The selected feature's length or area against time, with a linear rate. \\
+    \callout{11} & \gui{Record}, \gui{Track Frames}, \gui{Table} & Record a result, follow a feature through the sequence, and export or edit the table (Section~\ref{sec:surface-records}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{note}
+  The surface tools measure on the solar disk. On coronagraph and heliospheric images, which
+  show no disk, use the \gui{Ruler} and \gui{Track CME} instead. On JP2 quicklooks
+  (Section~\ref{sec:solar-products}) lengths and areas can be measured, but the threshold group
+  is disabled, because JP2 pixels are 8-bit display values rather than calibrated intensities.
+\end{note}
+
+\subsection{Measuring a length}
+\label{sec:surface-length}
+\index{measurement tools!length}\index{filament length}
+
+\begin{steps}
+  \item Tick \gui{Measurements} and select \gui{Length}.
+  \item Click along the feature, for example along the spine of a filament. Each click adds a
+    vertex; \gui{Undo Point} removes the last one.
+  \item Double-click the last point, or click \gui{Finish}. The length appears in the result
+    card and the measurement is added to the table.
+\end{steps}
+Each segment between two clicks is projected onto the solar sphere and measured as a
+great-circle arc, so the length follows the curved surface. The result gives the length along
+the surface in Mm, the plane-of-sky length in Mm and arcseconds, the number of points and the
+heliographic positions of the two ends, with a warning when the line comes close to the limb,
+where the correction is large. A part of the line beyond the limb has no position on the sphere; it is measured
+in the plane of the sky and reported on its own, so that the two are never added together
+(Figure~\ref{fig:surface-length}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/surface/length_filament.png}
+  \caption{A filament measured with the \gui{Length} tool.}\label{fig:surface-length}
+\end{figure}
+
+\subsection{Measuring an area}
+\label{sec:surface-area}
+\index{measurement tools!area}\index{sunspot area}\index{MSH}
+
+\begin{steps}
+  \item Tick \gui{Measurements} and select \gui{Area}.
+  \item In the \gui{Surface} tab choose the \gui{Shape}:
+    \begin{description}
+      \item[Polygon (click corners)] click the corners; double-click or \gui{Finish} closes the
+        polygon.
+      \item[Freehand lasso (drag)] drag around the feature.
+      \item[Ellipse (drag), Rectangle (drag)] drag from one corner to the opposite one.
+    \end{description}
+  \item Draw the shape around the region. When it is finished the area appears in the result
+    card and the measurement is added to the table.
+  \item Optionally choose a threshold (Section~\ref{sec:surface-threshold}); the result is
+    updated at once.
+\end{steps}
+\gui{Undo Point} and \gui{Finish} edit a line or polygon while it is drawn, and \gui{Clear Shape}
+removes the shape of the active tool. \kbd{Esc} or a right-click cancels a shape in progress
+without leaving the tool.
+
+On the disk each pixel's area is corrected for foreshortening, and the total is reported in
+millionths of the solar hemisphere (MSH)\index{MSH}, the unit of sunspot catalogs, and in Mm²
+and km². Pixels off the limb have no surface area; their plane-of-sky area is given separately
+and is not corrected.
+
+\subsection{Thresholds}
+\label{sec:surface-threshold}
+\index{surface measurements!threshold}\index{umbra}\index{penumbra}
+
+Inside an area you can measure the whole region or only the pixels that pass a threshold. The
+\gui{Threshold · fraction of quiet Sun} group offers, under \gui{Select}:
+\begin{description}[style=nextline]
+  \item[Selected region (whole shape)] every valid pixel inside the shape. This is the default.
+  \item[Sunspot only: umbra / penumbra] separates umbra and penumbra with the standard
+    intensity-threshold method. Pixels below \gui{Umbra <} (default 0.6 of the quiet Sun) are
+    umbra, and pixels between it and \gui{Penumbra <} (default 0.9) are penumbra. A patch counts
+    only if it is a real depression, with its darkest pixel at least 0.10 below the penumbra
+    level, so that dark intergranular lanes are never counted.
+  \item[Darker than, Brighter than] pixels below or above a \gui{Level} of your own, as a
+    fraction (or multiple) of the quiet Sun: for example a dark filament channel, or a bright
+    post-flare arcade or plage.
+\end{description}
+\begin{description}
+  \item[Min patch] drops selected patches smaller than this number of pixels (default 3), so
+    that isolated noise pixels are not counted.
+  \item[Tint pixels] tints the selected pixels on the image: umbra and penumbra in two colors
+    for \gui{Sunspot only}, so the selection can be checked by eye
+    (Figure~\ref{fig:surface-sunspot}).
+\end{description}
+
+Intensities are divided by the level of the quiet Sun at the same distance from disk center,
+from a limb-darkening profile fitted over the whole disk, so limb darkening or brightening
+cancels; off-limb pixels are divided by the level at the limb. The threshold always reads the
+frame's own data, even while a running or base difference image is shown. Dark thresholds
+ignore the sky and the outermost limb.
+
+\screenshot[0.85\linewidth]{surface/sunspot_umbra_penumbra}{A sunspot measured with \gui{Sunspot only}, with the umbra and penumbra pixels tinted.}{fig:surface-sunspot}{Close zoom (Pan / Zoom) on a single large sunspot in an SDO/HMI continuum image, outlined with a lasso or ellipse, Threshold set to Sunspot only: umbra / penumbra with Tint pixels ticked, so the umbra and penumbra are tinted in their two colors. The result card shows the corrected area in MSH, Mm² and km², the Umbra … MSH · penumbra … MSH line, the Sensitivity line and the Pixels … selected / … valid line.}
+
+\begin{caution}
+  Sunspot areas from this standard method read about 1.4 times the NOAA/USAF region areas,
+  which are known to be too low (Meadows 2020, \emph{MNRAS} 497, 1110). No scaling factor is
+  applied. On images whose quiet Sun is not radially symmetric, for example AIA 1700 and
+  4500~Å, threshold results carry a warning.
+\end{caution}
+
+\subsection{Area method}
+\label{sec:surface-method}
+\index{surface measurements!area method}\index{limb cutoff}
+
+The \gui{Area method} group chooses how the area is integrated:
+\begin{description}
+  \item[Geometry] \gui{Finite-distance (default)} follows each pixel's line of sight from the
+    spacecraft, at its distance \texttt{DSUN\_OBS}, to the spherical photosphere of radius
+    \texttt{RSUN\_REF}. This is the correct method. \gui{Orthographic (comparison)} is the older
+    parallel-ray approximation, kept for comparison with older catalogs
+    (Appendix~\ref{sec:formulas-surface}).
+  \item[Limb cutoff] pixels closer to the limb than \(\mu \ge 0.30\) (by default), where \(\mu\)
+    is the cosine of the angle between the line of sight and the local vertical, are not
+    integrated. They are counted, tinted red on the image, and the result is marked
+    \emph{partial}. \(\mu = 0.30\) is about \ang{72.5} from disk center, where the
+    foreshortening correction reaches a factor of 3.33. The cutoff is a quality limit, not the
+    edge of the disk; lower it only with care.
+  \item[Boundary] \gui{Pixel centres} counts a pixel when its center is inside the shape.
+    \gui{Subpixel 4×4 (slower)} counts boundary pixels by how much of them the shape covers and
+    integrates the geometry per subpixel; it is better for small spots and irregular outlines.
+\end{description}
+
+\subsection{Corrected and as-seen values}
+\label{sec:surface-values}
+\index{surface measurements!corrected and as-seen values}
+
+The \gui{Values} selector at the top of the tab chooses what the result card, the table and
+the graph show:
+\begin{description}
+  \item[Corrected for curvature] the true size on the solar surface (lengths along the surface,
+    areas corrected for foreshortening). This is how sunspot catalogs report areas, and it is
+    the default.
+  \item[As seen (uncorrected)] the size exactly as it appears on the image, with no correction
+    for foreshortening: lengths in the plane of the sky, areas still in MSH. It is smaller than
+    the true size, increasingly so toward the limb. The corrected value is shown beside it so
+    the two are never confused.
+\end{description}
+The selector changes only what is displayed; the CSV and JSON exports always hold both.
+
+\subsection{The result card}
+\label{sec:surface-result}
+
+The result card under the settings describes the shape on the frame shown. For an area it
+gives:
+\begin{itemize}
+  \item the kind of measurement and shape, and the area in MSH, Mm² and km²; for
+    \gui{Sunspot only} also the umbra and penumbra areas;
+  \item the projected area, the foreshortening correction factor and the smallest \(\mu\) inside
+    the shape;
+  \item a \emph{sensitivity} range: the area for a mask grown or shrunk by one pixel and for a
+    threshold moved by 0.02, as a measure of how firm the value is;
+  \item the heliographic centroid of the selected pixels;
+  \item the number of pixels selected and valid, the limb cutoff, and the quality:
+    \emph{valid}, \emph{partial} (pixels were left out, for example beyond the limb cutoff),
+    \emph{invalid} (no valid area), or a valid zero when a threshold found nothing;
+  \item the method and boundary sampling, the verdict of the geometry check
+    (Section~\ref{sec:surface-geometry}), and any warnings.
+\end{itemize}
+The table changes only when you finish a shape or click \gui{Record}. Changing the threshold,
+the method or the frame updates the live result, which then says that it is not yet in the
+table.
+
+\subsection{Recording and tracking a feature}
+\label{sec:surface-records}
+\index{surface measurements!tracking}\index{differential rotation}
+
+The table lists the recorded measurements with the columns \gui{Name}, \gui{Time (UT)},
+\gui{Measure}, \gui{Result} and \gui{μ}; the centroid is in each row's tooltip. Rows that share a
+name are one feature on different frames. Click a row to return to its frame and shape,
+double-click a name to rename the feature, and right-click for the table actions.
+\begin{description}
+  \item[Record] adds the current result to the table and to the Details drawer. On the frame
+    where the shape was drawn it updates that row; on another frame it adds a row for the same
+    feature, so a feature can be followed by moving through the sequence and recording it on
+    each frame.
+  \item[Track Frames] measures the selected row's feature on every loaded frame with the same
+    shape and threshold, and replaces the rows already recorded for it on other frames.
+  \item[Rotate shapes with the Sun when tracking] (ticked by default) carries the shape across
+    the frames with solar differential rotation, using the synoptic rate of
+    \textcite{howard1990}, so that it stays on a sunspot or filament as the disk turns.
+    Off-limb corners stay where they are. Untick it to measure the same sky position on every
+    frame, for example for an arcade at the limb.
+  \item[Graph] selecting a row plots that feature's length or area against time, with a linear
+    rate of change.
+  \item[Table] \gui{Export Table as CSV…} saves every recorded measurement with its shape and
+    settings; \gui{Export with Provenance (JSON)…} adds the full provenance --- the geometry
+    (\(R\), \(D\), \texttt{RSUN\_OBS}), the method and cutoff, the pixel counts by cause of
+    exclusion, the thresholds, the shape vertices, the source file and a WCS summary;
+    \gui{Delete Selected Row} (\kbd{Delete}) and \gui{Clear Table…} edit the table.
+\end{description}
+Shapes, records and settings are saved in the \file{.efaproj} project
+(Section~\ref{sec:solar-project}).
+
+\subsection{Checked geometry}
+\label{sec:surface-geometry}
+\index{surface measurements!geometry check}\index{RSUN_REF@\texttt{RSUN\_REF}}
+
+A surface measurement is only as good as the image geometry, so every frame is checked before
+it is measured:
+\begin{itemize}
+  \item The solar radius is taken from the header's \texttt{RSUN\_REF} (the radius in meters) and
+    \texttt{DSUN\_OBS} (the observer's distance), and cross-checked with \texttt{RSUN\_OBS} (the
+    apparent radius in arcseconds). A measurement is refused when they disagree.
+  \item Each frame's pixel size is checked against its image size (1024², 2048² or 4096²). For
+    images with a sharp limb (HMI continuum, AIA 1700 and 4500~Å) the limb is fitted from the
+    pixels and compared with the header, and a stale header left over from 2\(\times\) or
+    4\(\times\) binning is corrected.
+\end{itemize}
+The verdict is shown in the result card and written to the exports.
+
+\begin{note}
+  The ruler, CME heights, lengths and areas on cropped frames, and on headers without
+  \texttt{RSUN\_OBS} (common in STEREO and GONG crops), use the solar radius derived from the
+  observer's distance. Before v3.3.0 a fixed 960″ was used, which made lengths 4 to 8\% and
+  areas 9 to 26\% too large. Measurements on rotated frames take the image rotation
+  (\texttt{CROTA} or the \texttt{PC} matrix) into account.
+\end{note}
+
+\begin{background}[Background: areas on the solar sphere]
+  An area on the image is the projection of an area on the curved photosphere. In the
+  finite-distance geometry each pixel subtends a solid angle \(\Delta\Omega\) at the observer;
+  its line of sight meets the sphere of radius \(R\) at distance \(d\), where the surface is
+  inclined by \(\mu = \cos\theta\) to the line of sight, and the pixel covers
+  \(d^2\,\Delta\Omega/\mu\) of the surface. The total is expressed in millionths of the
+  hemisphere, \(1~\text{MSH} = 10^{-6}\times 2\pi R^2 \approx 3.05\times10^{6}\)~km². Because
+  \(1/\mu\) grows without bound toward the limb, pixels below the limb cutoff are left out
+  rather than amplified. Lengths are sums of great-circle arcs between the deprojected
+  vertices. The equations are given in Appendix~\ref{sec:formulas-surface}.
+\end{background}

@@ -1,7 +1,5 @@
 # e-CALLISTO FITS Analyzer v3.3.0
 
-> Release preview. The v3.3.0 installers listed below will be available when the release is published.
-
 v3.3.0 measures features on the solar surface. Solar Image Analysis, now v1.8, measures filament lengths and the areas of sunspots and post flare arcades, corrected for the curvature of the Sun, records them in a table and follows them through a sequence. The e-CALLISTO downloader can fetch FITS files from the Astrodoncel server as well as from e-CALLISTO. Windows on ARM and Linux arm64 get native installers, for the full app and for Lite.
 
 Lite is released with it as **e-CALLISTO FITS Analyzer Lite v3.3.0-lite**, under the same `v3.3.0` tag.

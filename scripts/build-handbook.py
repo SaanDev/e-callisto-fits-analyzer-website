@@ -13,9 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'content/guide-source'
 FIGURES = ROOT / 'public/guide/figures'
 FIGURE_WIDTH = 1600
-# This screenshot is also a placeholder in the supplied v3.2.0 PDF/source.
-# Preserve its caption and position without inventing an application screenshot.
-SOURCE_PLACEHOLDERS = {'figures/event-context/geomagnetic_card.png'}
 parser = argparse.ArgumentParser()
 parser.add_argument('--pandoc', required=True)
 parser.add_argument('--figures', help='LaTeX figures folder to convert to WebP')
@@ -62,7 +59,7 @@ DIAGRAMS = {
         + '<div class="flow-row">' + flow_box('Band-splitting:<br>magnetic field')
         + flow_box('Burst Analyzer:<br>drift and shock', ['left', 'down'])
         + flow_box('Burst isolation,<br>maximum intensities', ['left']) + '</div>'
-        + '<div class="flow-row">' + flow_box('<a href="/guide/event-context/">Event context,<br>geomagnetic response</a>', ['right'], 'context')
+        + '<div class="flow-row">' + flow_box('<a href="/guide/solar-events/">Solar-event viewers</a>,<br><a href="/guide/sunpy-explorer/">SunPy Explorer</a>', ['right'], 'context')
         + flow_box('Projects, figures,<br>FITS, reports (<a href="/guide/projects-export/">Ch. 10</a>)')
         + flow_box('Solar Image Analysis,<br>GCS CME Fitting', [], 'context') + '</div></div>',
 }
@@ -203,9 +200,6 @@ def figure_image(m, alt):
     src,attributes=m[1],m[2]
     path=FIGURES/Path(src).relative_to('figures').with_suffix('.webp')
     if not path.exists():
-        if src in SOURCE_PLACEHOLDERS:
-            return ('<div class="note" data-figure-placeholder="' + html.escape(src) + '">'
-                    '<p>Screenshot unavailable in the supplied guide. The card and its controls are described above.</p></div>')
         missing_figures.append(src); return ''
     width,height=webp_size(path)
     # Keep the book's relative width (\screenshot[0.45\linewidth]) and height cap.

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { links, version } from '@/lib/site';
+import { links, releaseDate, version } from '@/lib/site';
 
 const CACHE_KEY = 'callisto-download-total';
 const CACHE_MS = 30 * 60 * 1000;
@@ -80,7 +80,7 @@ export default function StatsBand() {
     <div className="wrap stats-grid">
       <div className="stat" data-reveal style={{ '--delay': '0ms' } as React.CSSProperties}>
         <span className="stat-value">v{version.slice(0, version.lastIndexOf('.'))}<span className="unit">{version.slice(version.lastIndexOf('.'))}</span></span>
-        <span className="stat-label">Latest release · October 2026</span>
+        <span className="stat-label">Latest release · {releaseDate}</span>
       </div>
       <div className="stat" data-reveal style={{ '--delay': '100ms' } as React.CSSProperties}>
         <span className="stat-value">3</span>

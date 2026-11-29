@@ -11,9 +11,9 @@ export const metadata = pageMetadata({ title: 'Documentation', description: 'Eve
 const resources = [
   { icon: Download, title: `v${version} & Analyzer Lite`, body: 'Explore the new features and compare the lightweight CALLISTO edition with the full solar analysis toolkit.', href: '/download/#whats-new' },
   { icon: BookOpen, title: 'e-CALLISTO FITS Analyzer user guide', body: `The complete v${guidePdf.version} reference for solar radio spectra, event context, geomagnetic response, solar imaging, GCS fitting and exports.`, href: '/guide/' },
-  { icon: Orbit, title: 'Event context & geomagnetic response', body: 'Follow an event from the Sun to Earth, read the catalog strip, and compose a publication figure with radio, solar and geomagnetic panels.', href: '/guide/event-context/' },
+  { icon: Orbit, title: 'Event context & geomagnetic response', body: 'Follow an event from the Sun to Earth with geomagnetic measurements and catalog markers aligned to your spectrum.', href: '/guide/solar-events/#sec:geomagnetic-response' },
   { icon: GraduationCap, title: 'Solar radio analysis tutorials', body: 'Step-by-step e-CALLISTO FITS Analyzer workflows for your first dynamic spectrum, radio burst drift measurement and reproducible exports.', href: '/tutorials/' },
-  { icon: Orbit, title: 'Solar Image Analyzer', body: 'SDO, SOHO and STEREO imaging, CME tracking, height–time measurements and PFSS.', href: '/tools/solar-imaging/' },
+  { icon: Orbit, title: 'Solar Image Analyzer', body: 'SDO, SOHO and STEREO imaging, solar-surface measurements, CME tracking and PFSS.', href: '/tools/solar-imaging/' },
   { icon: Box, title: 'GCS CME fitting', body: 'Multi-viewpoint fitting, shock models and recorded CME kinematics.', href: '/tools/gcs-fitting/' },
   { icon: Atom, title: 'Scientific background', body: 'Dynamic spectra, plasma emission, frequency drift and model-dependent estimates.', href: '/science/' },
   { icon: Download, title: 'Installation & releases', body: `v${version} for Windows, Linux and macOS, with checksums and installation steps.`, href: '/download/' },

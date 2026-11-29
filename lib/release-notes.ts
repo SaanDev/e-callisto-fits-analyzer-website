@@ -77,7 +77,7 @@ export const notes = [
 
 // v3.2.0 highlights condensed from the published GitHub release notes.
 // Full notes: public/docs/release-notes/RELEASE_NOTES_v3.2.0.md.
-export const releaseHighlights: Highlight[] = [
+export const previousReleaseHighlights: Highlight[] = [
   { id: 'lite', title: 'Introducing Analyzer Lite', items: [
     ['A lighter CALLISTO workspace', 'A native Rust edition for fast, lightweight radio analysis, with the same familiar interface as the full app.'],
     ['Keep your radio analysis', 'FITS combining, background subtraction, RFI cleaning, ridge tracking, Type II analysis, batch processing and station comparison.'],
@@ -124,8 +124,8 @@ export const releaseHighlights: Highlight[] = [
   ] },
 ];
 
-// Preview highlights from the analyzer repository's finalized v3.3.0 notes.
-export const upcomingReleaseHighlights: Highlight[] = [
+// v3.3.0 highlights condensed from the analyzer repository's release notes.
+export const releaseHighlights: Highlight[] = [
   { id: 'surface', title: 'Solar-surface measurements', tone: 'solar', items: [
     ['Measure lengths and areas', 'Trace filaments and outline sunspots or post-flare arcades in Solar Image Analysis v1.8. Correct for foreshortening and compare surface measurements with values as seen in the image.'],
     ['Track features over time', 'Carry shapes across frames, optionally rotating them with the Sun. Graph the changes and export a CSV or a JSON file with measurement provenance.'],

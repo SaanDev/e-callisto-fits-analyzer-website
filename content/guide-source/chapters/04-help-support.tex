@@ -2,8 +2,8 @@
 \chapter{Help, Updates and Support}
 \label{ch:help}
 
-This chapter describes the built-in user guide, the citation dialog, the update check, the
-bug-report tool and the version information.
+This chapter describes the built-in user guide, the official website, the citation dialog, the
+update check, the bug-report tool and the version information.
 
 \section{The built-in user guide}
 \label{sec:in-app-guide}
@@ -21,6 +21,15 @@ The GCS CME Fitting window has its own help, opened with \kbd{F1} in that window
 (Section~\ref{sec:gcs-menus}).
 
 \screenshot[0.7\linewidth]{dialogs/user_guide_dialog}{The built-in user guide window.}{fig:in-app-guide}{The \emph{e-CALLISTO FITS Analyzer User Guide} window opened with F1, showing the table of contents, the Home/Back buttons and the Find field.}
+
+\section{The official website}
+\label{sec:website}
+\index{website}
+
+\url{https://ecallistoanalyzer.org} is the home of the project. It offers the installers for
+every platform, the illustrated user guide, tutorials and the recommended citation.
+\menu{Help > Official Website} opens it in your web browser, and the \gui{About} dialog shows the
+address.
 
 \section{Citing the software}
 \label{sec:cite-dialog}
@@ -43,8 +52,13 @@ notice that a new version is available). \menu{About > Check for Updates...}\ind
 check on demand:
 \begin{itemize}
   \item if a newer version exists, the dialog shows the current and latest version numbers
-    with a summary of the release notes, and offers to download the installer of the full
-    application for your platform to a folder you choose;
+    with a summary of the release notes, and offers to download the installer for your
+    platform to a folder you choose;
+  \item on Windows and Linux the check knows which processor the running copy was built for:
+    an x64 copy is offered the x64 installer and an ARM64 copy the ARM64 installer. A Windows
+    on ARM PC that runs the x64 build under emulation keeps being offered x64 installers;
+    install the ARM64 one once by hand to switch (Section~\ref{sec:install-windows}). The full
+    application and Lite are each offered their own installer;
   \item if you are up to date, the dialog confirms the installed version;
   \item if the check fails, for example without a network connection, an error message
     explains why.
@@ -84,15 +98,7 @@ Install the downloaded package as described in Chapter~\ref{ch:installation}.
 \section{About}
 \label{sec:about}
 
-\menu{About > About} shows the version number, the developer, the affiliation and the
-address of the official website. The Solar Image Analysis and Maximum Intensities windows
-have their own \menu{About} menus with information about those tools.
-
-\section{Official website}
-\label{sec:website}
-\index{official website}
-
-\menu{Help > Official Website} opens \url{https://ecallistoanalyzer.org} in your web browser.
-The website offers the installers for all platforms, an online version of the user guide,
-tutorials, and the recommended citation. If the browser cannot be opened, a message shows the
-address so that it can be copied.
+\menu{About > About} shows the version number, the developer, the affiliation and the address
+of the official website. The
+Solar Image Analysis and Maximum Intensities windows have their own \menu{About} menus with
+information about those tools.

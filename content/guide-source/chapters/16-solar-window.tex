@@ -6,10 +6,12 @@
 Solar Image Analysis is a multi-mission imaging workspace for extreme-ultraviolet (EUV)
 disk images, magnetograms, coronagraph images and heliospheric images. It retrieves image
 sequences from the solar archives or reads local FITS files, displays and processes them,
-measures eruptions and their kinematics, and models the coronal magnetic field\index{magnetic field}. Open it with
-\menu{Analysis > Solar Image Analysis} in the main window.
+measures eruptions and their kinematics, measures lengths and areas on the solar surface, and
+models the coronal magnetic field\index{magnetic field}. Open it with \menu{Analysis > Solar Image Analysis} in the main
+window. This guide describes Solar Image Analysis v1.8, the version included in \appname{}
+\appversion.
 
-This chapter describes the window, its menus, how image data are obtained, and how its work is
+This chapter describes the window, its menus, how image data are obtained and how the work is
 saved in the project.
 Display and processing are described in Chapter~\ref{ch:solar-processing}, measurements in
 Chapter~\ref{ch:solar-measurements} and magnetic-field modeling in Chapter~\ref{ch:pfss}.
@@ -49,7 +51,7 @@ The sidebar shows only the tool groups that apply to the instrument class of the
 The window is divided into the regions numbered in Figure~\ref{fig:solar-window} and
 described in Table~\ref{tab:solar-regions}.
 
-\screenshot{solar/solar_window_overview}{The Solar Image Analysis window with its regions numbered.}{fig:solar-window}{Solar Image Analysis window with an AIA 193 Å sequence loaded and Measurements enabled. Add numbered callouts: 1 menu bar, 2 sidebar cards, 3 sidebar handle, 4 coordinate readout and Export MP4, 5 Measure toolbar, 6 image canvas, 7 CME tracking panel, 8 playback bar, 9 Details drawer.}
+\screenshot{solar/solar_window_overview}{The Solar Image Analysis window with its regions numbered.}{fig:solar-window}{Solar Image Analysis window (v1.8) with an AIA 193 Å sequence loaded and Measurements enabled, so that the Measure toolbar shows Ruler, Profile, Length, Area, Region Stats, Track CME, Circle Fit, Clear, North Up and Pan / Zoom, and the CME Tracking and Surface tabs are visible at the right. Add numbered callouts: 1 menu bar (Project, Data, Analysis, Movie, Export, About), 2 sidebar cards, 3 sidebar handle, 4 coordinate readout and Export MP4, 5 Measure toolbar, 6 image canvas, 7 CME Tracking / Surface tabs, 8 playback bar, 9 Details drawer.}
 
 \begin{table}[!htbp]
   \centering
@@ -64,11 +66,11 @@ described in Table~\ref{tab:solar-regions}.
     \callout{2} & Sidebar & Collapsible cards that read from top to bottom as the workflow: get data, choose records, analyze, then display, export and instrument-specific tools. \\
     \callout{3} & Sidebar handle & Hides or shows the sidebar. \\
     \callout{4} & Header bar & Live cursor readout --- distance from Sun center in \(R_\odot\), position angle, heliographic coordinates on the disk, and pixel --- and the one-click \gui{Export MP4}\index{movie export!MP4} button. \\
-    \callout{5} & Measure toolbar & The \gui{Measurements}\index{measurement tools!enabling} switch, the \gui{Ruler}\index{measurement tools!ruler}, \gui{Profile}\index{measurement tools!profile}, \gui{Region Stats}\index{measurement tools!region statistics}, \gui{Track CME}\index{Track CME}, \gui{Circle Fit}\index{circle fit} and \gui{Clear} tools, and \gui{Pan / Zoom}\index{Solar Image Analysis!pan and zoom} (Chapter~\ref{ch:solar-measurements}). \\
+    \callout{5} & Measure toolbar & The \gui{Measurements}\index{measurement tools!enabling} switch, the \gui{Ruler}\index{measurement tools!ruler}, \gui{Profile}\index{measurement tools!profile}, \gui{Length}\index{measurement tools!length}, \gui{Area}\index{measurement tools!area}, \gui{Region Stats}\index{measurement tools!region statistics}, \gui{Track CME}\index{Track CME}, \gui{Circle Fit}\index{circle fit} and \gui{Clear} tools, \gui{North Up}\index{North Up} and \gui{Pan / Zoom}\index{Solar Image Analysis!pan and zoom} (Chapter~\ref{ch:solar-measurements}). \\
     \callout{6} & Image canvas & The current frame, titled with instrument, wavelength and time. \\
-    \callout{7} & CME tracking panel & Measurement table, live height--time graph and kinematic fit; active when \gui{Measurements} is ticked (Section~\ref{sec:tracking-panel}). \\
+    \callout{7} & Measurement tabs & \gui{CME Tracking}: measurement table, live height--time graph and kinematic fit (Section~\ref{sec:tracking-panel}). \gui{Surface}: lengths and areas on the solar surface (Section~\ref{sec:surface}). Active when \gui{Measurements} is ticked. \\
     \callout{8} & Playback bar & Rewind, previous, play, pause and next buttons, the frame scrubber, the frame counter (\gui{Frame n / N}) and the \gui{Speed} in frames per second. \\
-    \callout{9} & Details drawer\index{Solar Image Analysis!Details drawer} & Results and warnings of every operation. Click \gui{Details} to collapse it; drag the divider above it to resize. \\
+    \callout{9} & Details drawer\index{Solar Image Analysis!Details drawer} & Results and warnings of every operation. Click \gui{Details} to collapse it; drag the divider above it to make it taller or shorter. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -85,8 +87,8 @@ Measurements, statistics and exports always use the full-resolution data.
   \caption{Menus of the Solar Image Analysis window.}\label{tab:solar-menus}\\
   \toprule \thead{Command} & \thead{Function} \\ \midrule\endfirsthead
   \toprule \thead{Command} & \thead{Function} \\ \midrule\endhead
-  \menu{Project > Open Project…} & Open a project, or import a version~3.1 \file{.ecsolar}\index{ecsolar@.ecsolar file} session (Section~\ref{sec:solar-sessions}). \\
-  \menu{Project > Save Project} / \menu{Save Project As…} & Save the project of the main window, including this window's work (\kbd{Ctrl+S} / \kbd{Ctrl+Shift+S}). \\
+  \menu{Project > Open Project…} & Open an \file{.efaproj}\index{efaproj@.efaproj file} project, or a v3.1 \file{.ecsolar}\index{ecsolar@.ecsolar file} session (Section~\ref{sec:solar-project}). \\
+  \menu{Project > Save Project} / \menu{Save Project As…} & Save the project shared with the main and GCS windows (\kbd{Ctrl+S} / \kbd{Ctrl+Shift+S}). \\
   \menu{Data > Fetch Archive Records} & Search the archive (\gui{Fetch Records}\index{Solar Image Analysis!Fetch Records}). \\
   \menu{Data > Find Latest Available}\index{Solar Image Analysis!Find Latest} & Find the newest available data (\gui{Find Latest}). \\
   \menu{Data > SOHO Live Preview (Helioviewer)}\index{Helioviewer} & Near-real-time SOHO quicklook images (Section~\ref{sec:live-preview}). \\
@@ -144,8 +146,10 @@ which each is shown.
 \subsection{The Data Source card}
 \label{sec:data-source}
 
-The \gui{Data Source} card defines what to retrieve and
+The \gui{Data Source} card (Figure~\ref{fig:solar-data-source}) defines what to retrieve and
 how.
+
+\screenshot[0.5\linewidth]{solar/solar_data_source}{The \gui{Data Source} card.}{fig:solar-data-source}{The Data Source card (Observable, Start/End, Cadence, Max records, Use Analyzer Time Window, Download options, buttons) above the Archive Results card with a list of records, some ticked.}
 
 \begin{description}
   \item[Observable] the instrument and wavelength or product (Table~\ref{tab:observables}).
@@ -156,31 +160,63 @@ how.
     window, so that the images match the radio burst being studied.
 \end{description}
 
-\procedure{Download options}
+\subsection{Download products}
+\label{sec:solar-products}
+\index{Solar Image Analysis!download products}\index{JP2 quicklook}\index{JPEG2000}
+
+The \gui{Product} box under the download options chooses what
+\gui{Fetch Records} lists and \gui{Load Selected} downloads. The choice is remembered.
 \begin{description}
-  \item[Product] what \gui{Fetch Records} lists and \gui{Load Selected} downloads
-    (Section~\ref{sec:solar-products}): \gui{FITS · full resolution}, \gui{FITS · reduced
-    size} or \gui{JP2 · quicklook (Helioviewer)}. The choice is remembered. Products that the
-    selected observable does not have are greyed out, with the reason in their tooltip.
-  \item[Source] (SDO, FITS products) \gui{Auto (JSOC → VSO)}\index{VSO}\index{JSOC} tries the Joint Science Operations Center (JSOC)
+  \item[FITS · full resolution] the archive's own calibrated files. They are the largest and
+    slowest to download, and every tool works on them.
+  \item[FITS · reduced size] smaller SDO FITS files. The \gui{Synoptic 1024²} frame size reads
+    JSOC's level-1.5 AIA synoptic archive, which needs no e-mail (2-minute cadence, about a week
+    behind real time, with a near-real-time set for the latest days; 1700~Å is not in it). The
+    \gui{Binned ½}, \gui{Binned ¼} and \gui{Cutout} sizes are made by JSOC and need the JSOC
+    notify e-mail.
+  \item[JP2 · quicklook] Helioviewer\index{Helioviewer} JPEG2000 browse images for AIA, HMI (magnetogram and
+    continuum), EIT, LASCO and STEREO EUVI, COR1 and COR2. They are a few hundred kilobytes each
+    and are listed in seconds, so they are the fast way to inspect an event. Their
+    \gui{Frame size} decodes the 4096² AIA and HMI images at up to 2048 or 1024 pixels to save
+    memory; the coordinates stay exact.
+\end{description}
+Products that an observable does not have (SUVI and HI have no JP2 images; only SDO has reduced
+FITS) are grayed out, with the reason in their tooltip.
+
+\begin{caution}[JP2 quicklooks are not calibrated]
+  JP2 pixels are 8-bit display values, not calibrated data. Viewing, difference images, movies,
+  geometric measurements and derotation work on them, but processing levels, light curves,
+  \gui{Region Stats}, intensity thresholds and active-region detection are disabled. The frames
+  carry a \gui{JP2 quicklook · not calibrated} badge, and figure titles say so.
+\end{caution}
+
+\procedure{Download options (SDO)}
+\begin{description}
+  \item[Source] \gui{Auto (JSOC → VSO)}\index{VSO}\index{JSOC} tries the Joint Science Operations Center (JSOC)
     first and falls back to the Virtual Solar Observatory (VSO); \gui{JSOC (fast)} returns
     direct, compressed AIA files and is usually much faster; \gui{VSO (classic)} uses the
     VSO only.
   \item[JSOC notify e-mail] JSOC requires a one-time, free registration of an e-mail address
     at \url{https://jsoc.stanford.edu/ajax/register_email.html}. The address is remembered.
-  \item[Frame size] for SDO FITS: \gui{Full disk (4096²)}, \gui{Synoptic 1024² (no
-    e-mail)}, \gui{Binned ½ (2048²)}, \gui{Binned ¼ (1024²)} or \gui{Cutout
-    (region)}\index{Solar Image Analysis!cutout}. The synoptic size reads JSOC's AIA synoptic
-    archive and needs no e-mail. Binned and cutout frames are produced by JSOC, so only the
+  \item[Frame size] \gui{Full disk (4096²)}, \gui{Binned ½ (2048²)}, \gui{Binned ¼ (1024²)}
+    or \gui{Cutout (region)}\index{Solar Image Analysis!cutout}. Binned and cutout frames are produced by JSOC, so only the
     reduced data are transferred; they require the JSOC source and e-mail. For a cutout,
     enter the \gui{Centre X″}, \gui{Centre Y″}, \gui{Width″} and \gui{Height″} in arcseconds
-    from disk center. For JP2 quicklooks the box offers \gui{Native size}, \gui{Up to 2048 px}
-    or \gui{Up to 1024 px}, which decodes AIA and HMI's 4096-pixel images at a lower resolution
-    to save memory while keeping the coordinates exact.
+    from disk center.
   \item[High resolution AIA (best crop)] requests full-resolution AIA products. Files are
     larger, but cropped views keep more detail.
 \end{description}
 An estimate of the download size is shown below the options when records are selected.
+
+\procedure{Download progress}
+\index{Solar Image Analysis!download progress}
+The progress bar under the image follows the real transfer from every source: the bytes
+downloaded of the expected total, the speed and the time remaining, with \gui{Show file details}
+listing each file. While nothing can be measured --- during an archive search, or while JSOC
+prepares binned or cutout frames, which can take minutes --- the bar becomes a busy indicator and
+the line under it says what is being waited for. After the transfer the bar counts the frames as
+they are read, and reaches 100\% only when they are on screen. \gui{Stop} cancels a search, the
+wait for JSOC or the transfer; files already downloaded remain in the cache.
 
 \procedure{Actions}
 \begin{description}
@@ -194,43 +230,6 @@ An estimate of the download size is shown below the options when records are sel
   \item[Live Preview (Helioviewer)] shown for SOHO/LASCO and SOHO/EIT
     (Section~\ref{sec:live-preview}).
 \end{description}
-
-\subsection{Download products}
-\label{sec:solar-products}
-\index{Solar Image Analysis!download products}\index{JP2 quicklook}
-
-\begin{description}
-  \item[FITS · full resolution] the archive's own calibrated files: the largest and slowest
-    to download, and the product for photometry.
-  \item[FITS · reduced size] SDO only. The \gui{Synoptic 1024² (no e-mail)} frame size reads
-    JSOC's level-1.5 AIA synoptic archive: 1024-pixel frames at a 2-minute cadence, available
-    about a week after observation, with a near-real-time set covering the latest days
-    (1700~Å is not included). The binned and cutout sizes are made by JSOC on request and need
-    the JSOC notify e-mail.
-  \item[JP2 · quicklook (Helioviewer)] Helioviewer JPEG2000 images for AIA, HMI (magnetogram and
-    continuum), EIT, LASCO and STEREO EUVI, COR1 and COR2. Frames are listed in seconds and are
-    a few hundred kilobytes each, so this is the fast way to inspect an event. GOES/SUVI and the
-    heliospheric imagers have no JP2 product.
-\end{description}
-
-\begin{caution}
-  JP2 pixels are 8-bit display values, not calibrated data. Viewing, differences, movies,
-  geometry measurements and derotation work on them, but processing levels, light curves,
-  \gui{Region Stats} and active-region detection are disabled, and a \gui{JP2 quicklook · not
-  calibrated} badge above the image and the figure titles say so. Use a FITS product for
-  photometry.
-\end{caution}
-
-\subsection{Download progress}
-\label{sec:solar-progress}
-
-The progress bar under the image follows the real transfer from every source: bytes done of
-the expected total, speed and time remaining, with \gui{Show file details} listing each file
-While nothing can be measured --- an archive search, or
-JSOC building binned or cutout frames, which can take minutes --- the bar is a busy indicator
-and the line below it says what is being waited for. After the transfer it counts the frames
-as they are read, and reaches 100\% only when they are on screen. \gui{Stop} cancels a search,
-the wait for JSOC or the transfer; files already downloaded stay in the cache.
 
 \subsection{The Archive Results card}
 \label{sec:archive-results}
@@ -298,21 +297,34 @@ analyzed:
 derotation is re-applied afterwards. The status line reports the level in use. The card is
 hidden for instruments that offer only one level.
 
-\section{Saving the work in a project}
+\section{Saving the analysis in the project}
+\label{sec:solar-project}
 \label{sec:solar-sessions}
-\index{project!Solar Image Analysis}
+\index{project!Solar Image Analysis}\index{efaproj@.efaproj file}
 
-The frames, data source, display, crop and playback settings, the CME measurements
-(height--time picks, circle fits and fit order) and the PFSS settings are part of the main
-window's project (Section~\ref{sec:projects}). \menu{Project > Save Project} (\kbd{Ctrl+S})
-and \menu{Save Project As…} (\kbd{Ctrl+Shift+S}) in this window save that project. With
-\gui{Link data} the project refers to the frames on this computer; a linked project whose
-frames have been moved or cleared from the cache fetches them again from the archive. With
-\gui{Embed data} the frames are stored in the project. Measurements are matched to the
-reloaded frames by observation time, and an overlay composite built when the project was saved
-is built again once the frames are in. The PFSS solution itself is not stored; one click on
-\gui{Compute PFSS}\index{PFSS!compute} reproduces it.
+Solar Image Analysis has no file of its own. Its work is part of the \appname{} project
+(\file{.efaproj}), which also holds the radio analysis of the main window and the GCS fits
+(Section~\ref{sec:projects}). \menu{Project > Save Project} (\kbd{Ctrl+S}) in this window saves
+the same project as \menu{File > Save Project} in the main window. The project stores the
+frames, the data source and product, the display, crop and playback state, the overlay layers,
+the CME measurements (height--time picks, circle fits and fit order), the surface measurements
+(shapes, records and settings) and the PFSS settings.
 
-A Solar Image Analysis session (\file{.ecsolar}) from version~3.1 or earlier can still be
-opened with \menu{Project > Open Project…}: it is imported as a new, unsaved project.
-\file{.ecsolar} files are no longer written.
+\begin{description}
+  \item[Frames] are linked or embedded, as chosen when the project is saved
+    (Section~\ref{sec:link-embed}). Linked frames that have been moved or cleared from the cache
+    are downloaded again when the project opens.
+  \item[Measurements] are matched to the reloaded frames by observation time.
+  \item[Composites] built with \gui{Overlay Layers} are saved as their recipe and built again
+    once the frames are in; a composite built after a crop is cut to the same crop.
+  \item[PFSS] the settings are stored, not the solution itself; one click on
+    \gui{Compute PFSS}\index{PFSS!compute} reproduces it.
+  \item[North Up] projects saved before v3.3.0 reopen with their frames unrotated, as they were
+    saved (Section~\ref{sec:north-up}).
+\end{description}
+
+\begin{note}[Sessions from v3.1]
+  The \file{.ecsolar}\index{ecsolar@.ecsolar file} session files of v3.1 and earlier can still be opened with
+  \menu{Project > Open Project…}; each opens as a new, unsaved project. The application no
+  longer writes \file{.ecsolar} files.
+\end{note}

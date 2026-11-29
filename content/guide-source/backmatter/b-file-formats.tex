@@ -15,9 +15,9 @@
     \thead{Extension} & \thead{Meaning} \\
     \midrule
     \file{.fit}, \file{.fits}, \file{.fit.gz}, \file{.fits.gz} & Radio spectra in the main window, and solar images in Solar Image Analysis. Upper-case suffixes are accepted. \\
-    \file{.efaproj} & The one project file: radio analysis, Solar Image Analysis, GCS fitting and event context, with the solar and GCS images linked or embedded (Section~\ref{sec:projects}). Projects saved by version~3.2 cannot be opened by version~3.1. \\
+    \file{.efaproj} & The one project file: the radio data, processing, view and analysis session, the event context, the Solar Image Analysis frames and measurements and the GCS fits, with the solar and GCS images linked or embedded (Section~\ref{sec:projects}). Projects saved by v3.2.0 or later cannot be opened by v3.1. \\
     \file{.efaview.json} & Portable view configuration: display range, units, thresholds, color map and graph styling (Section~\ref{sec:view-config}). \\
-    \file{.ecsolar} & Solar Image Analysis session from version~3.1 and earlier. Opening one imports it as a new project; it is no longer written (Section~\ref{sec:solar-sessions}). \\
+    \file{.ecsolar} & Solar Image Analysis session of v3.1 and earlier. Opening one imports it as a new project; it is no longer written (Section~\ref{sec:solar-project}). \\
     \file{.srs} & Learmonth spectrograph daily archive file (Section~\ref{sec:learmonth}). \\
     \bottomrule
   \end{tabularx}
@@ -75,14 +75,46 @@ standard CALLISTO file:
   Station comparison & PNG, PDF, EPS, SVG, TIFF & Multi-Station Comparison \\
   Learmonth conversion & FIT & Learmonth browser \\
   GOES, SEP, Dst, Kp data & PNG and CSV & Solar-event viewers \\
+  Geomagnetic response & PNG, PDF, SVG, EPS, TIFF, JPG; CSV with provenance & Geomagnetic Response window \\
+  Event figure & PNG, PDF, EPS, SVG, TIFF, JPG & \menu{File > Export As > Event Figure…} \\
   SunPy plots and statistics & PNG, PDF, SVG, TIFF, JPG; CSV & SunPy Explorer \\
-  Solar images & PNG; cropped FITS; MP4, GIF (labelled, north up) & Solar Image Analysis \\
+  Solar images & PNG, TIFF, JPG, PDF, SVG; cropped FITS; MP4, GIF & Solar Image Analysis \\
   Active regions & CSV & Solar Image Analysis \\
-  CME tracking & CSV; PNG, PDF, EPS, SVG, TIFF, JPG & Solar Image Analysis tracking panel \\
+  CME tracking & CSV; PNG, PDF, EPS, SVG, TIFF, JPG & Solar Image Analysis, \gui{CME Tracking} tab \\
+  Surface measurements & CSV; JSON with provenance & Solar Image Analysis, \gui{Surface} tab, \gui{Table} menu \\
   PFSS diagnostics & PNG, PDF, SVG & PFSS diagnostics window \\
   GCS analysis & JSON; CSV; figures; GIF, MP4; PDF report & GCS CME Fitting \\
-  Geomagnetic response & PNG, PDF, EPS, SVG, TIFF, JPG; CSV with provenance & Geomagnetic Response window \\
-  Event figure & PNG, PDF, EPS, SVG, TIFF, JPG & \menu{File > Export As > Event Figure…} \\
   Diagnostics bundle & ZIP & \menu{About > Report a Bug...} \\
   \bottomrule
 \end{xltabular}
+
+\section{Surface measurement exports}
+\label{sec:surface-export}
+\index{surface measurements!export}
+
+\gui{Export Table as CSV…} in the \gui{Table} menu of the \gui{Surface} tab
+(Section~\ref{sec:surface-records}) writes one row per recorded measurement, with the results
+both corrected for curvature and as seen, whatever the \gui{Values} selector shows. The main
+column groups are:
+\begin{description}
+  \item[Feature] \file{name}, \file{measurement}, \file{shape}, \file{frame},
+    \file{time_utc}, and the threshold settings (\file{threshold}, \file{umbra_level},
+    \file{penumbra_level}, \file{level}, \file{min_cluster_px}).
+  \item[Lengths] \file{length_total_mm}, \file{length_on_disk_mm},
+    \file{length_off_limb_mm}, \file{length_plane_of_sky_mm} and \file{_arcsec}
+    (in Mm and arcseconds), the number of points and the heliographic start and end positions.
+  \item[Areas] \file{area_msh}, \file{area_as_seen_msh}, \file{area_mm2},
+    \file{area_plane_of_sky_mm2}, \file{off_limb_mm2}, the umbra and penumbra in MSH
+    (corrected and as seen) and Mm², and the whole region's area.
+  \item[Position and quality] the centroid (heliographic and in arcseconds), the mean and
+    smallest \(\mu\), the \file{status}, the selected, valid, off-disk and near-limb pixel
+    counts, the \file{mu_cutoff}, \file{method} and \file{subsamples}, the projected area and
+    correction factor, and the sensitivity range.
+  \item[Geometry] the solar radius in arcseconds (derived and from the header) and in km, the
+    observer distance, \(B_0\), the observer longitude, the image rotation, and the results of the
+    metadata and pixel checks.
+\end{description} \gui{Export with Provenance
+(JSON)…} writes the same records with their full provenance: the geometry (\(R\), \(D\),
+\texttt{RSUN\_OBS}), the area method and limb cutoff, the pixel counts by cause of exclusion, the
+thresholds, the vertices of every shape, the source file, a summary of its WCS and the verdict of
+the geometry check.

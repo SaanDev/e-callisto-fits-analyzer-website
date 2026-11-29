@@ -69,7 +69,7 @@ export function softwareData(): Thing {
     screenshot: [absoluteUrl('/showcase/radio.webp'), absoluteUrl('/showcase/solar.webp'), absoluteUrl('/showcase/gcs.webp')],
     applicationCategory: 'EducationalApplication',
     applicationSubCategory: 'Solar radio astronomy and solar physics',
-    operatingSystem: 'Windows 10, Windows 11, macOS 13 or later (Apple silicon), Debian, Ubuntu',
+    operatingSystem: 'Windows 10 and 11 (x64), Windows 11 (ARM64), macOS 13 or later (Apple silicon), Debian and Ubuntu (x64 and ARM64)',
     softwareVersion: version,
     downloadUrl: absoluteUrl('/download/'),
     releaseNotes: absoluteUrl('/download/#whats-new'),
@@ -94,7 +94,7 @@ export function userGuideData(): Thing {
     author,
     url: absoluteUrl('/guide/'),
     image: absoluteUrl('/guide/cover.webp'),
-    datePublished: '2026-10',
+    datePublished: guidePdf.published,
     about: { '@type': 'SoftwareApplication', name: siteName },
     encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: absoluteUrl(guidePdf.href) },
   };

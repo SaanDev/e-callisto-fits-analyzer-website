@@ -10,7 +10,7 @@ export const metadata = pageMetadata({ title: `User guide PDF · v${guidePdf.ver
 export default function PdfEdition() {
   return <>
     <PageIntro label={`e-CALLISTO FITS Analyzer user guide PDF · v${guidePdf.version}`} title="The complete PDF edition." crumbs={[['User guide', '/guide/'], ['PDF edition']]}>
-      Download the e-CALLISTO FITS Analyzer user guide for offline reading: {guidePdf.pages} illustrated pages on solar radio FITS processing, burst analysis, event context, geomagnetic response, solar imaging and CME reconstruction, with figures, equations and references by Sahan S Liyanage.
+      Download Sahan S Liyanage’s {guidePdf.pages}-page illustrated guide for offline reading. It covers installation, solar radio FITS processing, burst analysis, solar-surface measurements, geomagnetic response and CME reconstruction.
     </PageIntro>
     <section className="wrap content-section">
       <GuidePdf reader />

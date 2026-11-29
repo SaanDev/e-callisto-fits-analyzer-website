@@ -195,21 +195,20 @@ also reports when a saved session has been restored. Before any analysis it read
 \label{sec:geomagnetic-card}
 \index{Geomagnetic Response!sidebar card}
 
-The \gui{Geomagnetic Response} card (Figure~\ref{fig:geomagnetic-card}) summarizes what
-Earth's environment did after the current event (Section~\ref{sec:event-time}). Its first
-line names the event; five rows give the \gui{Dst min} (with its time and the hours after the
-event start), the \gui{Kp max} and its NOAA G level, the \gui{Bz min}, the \gui{V max} of the
-solar wind, and the \gui{Storm} class. A status line reports loading, missing data or that
-fetching is off.
+The \gui{Geomagnetic Response} card (Figure~\ref{fig:geomagnetic-card}) summarizes what the
+Earth's environment did after the event (Section~\ref{sec:geomagnetic-response}): the event the
+response is for, the Dst minimum and how many hours after the event it came, the Kp maximum and
+its NOAA G level, the lowest \(B_z\), the fastest solar wind and the storm class. Before any data
+are loaded it reads \gui{Load data or select an event.}
 \begin{description}
-  \item[Refresh] fetches the response for the event again.
-  \item[Open window] opens the Geomagnetic Response window with every panel
-    (Section~\ref{sec:geomagnetic-response}).
-  \item[Use loaded data] shown after a burst-list or downloader selection; returns to the event
-    of the loaded file.
+  \item[Refresh] fetches the response again, or for the first time when automatic fetching is
+    off (Section~\ref{sec:autofetch}).
+  \item[Open window] opens the \gui{Geomagnetic Response} window with every panel.
+  \item[Use loaded data] after a burst-list or downloader selection has made another event
+    current, returns to the event of the loaded file.
 \end{description}
 
-\screenshot[0.55\linewidth]{event-context/geomagnetic_card}{The \gui{Geomagnetic Response} card.}{fig:geomagnetic-card}{The Geomagnetic Response sidebar card after loading a file followed by a storm: the event line, the Dst min, Kp max, Bz min, V max and Storm rows filled in, the status line, and the Refresh and Open window buttons.}
+\screenshot[0.5\linewidth]{main-window/geomagnetic_card}{The \gui{Geomagnetic Response} card.}{fig:geomagnetic-card}{The Geomagnetic Response sidebar card for an event followed by a storm, showing the event, the Dst minimum with its delay after the event, the Kp maximum and G level, the lowest Bz, the fastest solar wind and the storm class, with the Refresh, Open window and (after selecting a burst-list row) Use loaded data buttons.}
 
 \section{Ruler Measurement}
 \label{sec:ruler-panel}

@@ -70,7 +70,25 @@ The \gui{Display \& Crop} card (Figure~\ref{fig:solar-cards}b) controls the appe
     selected frame --- Heliocentric Inertial (HCI, the default), Stonyhurst or Carrington. The
     same frame is used for the heliographic coordinates of the cursor readout.
   \item[Colorbar, Region Overlays] show the color bar and the detected active regions.
+  \item[North Up]\index{North Up} turns every frame so that solar north is up and east is left
+    (Section~\ref{sec:north-up}). The same check box is in the Measure toolbar.
 \end{description}
+
+\subsection{North Up}
+\label{sec:north-up}
+\index{North Up}\index{image rotation}
+
+Some frames are stored rotated: raw SDO/HMI\index{SDO/HMI} images, for example, are about \ang{180} round.
+Shown as stored, the Sun is upside down, and NOAA and HEK labels, the coordinate grid, the
+latitude and longitude under the cursor and position angles all land on the mirror image of
+the right spot. With \gui{North Up} ticked (the default), such frames are turned north up when
+they are loaded, using the header's \texttt{CROTA} or \texttt{PC} matrix, so that the image and
+everything drawn on it agree. A half-turn is an exact pixel flip;
+other angles are resampled. The Details drawer reports how many frames were turned.
+
+Switching \gui{North Up} reloads the frames. If measurements exist (CME picks, circle fits or the
+\gui{Surface} table), you are asked first, because they are cleared. Projects saved before
+v3.3.0 reopen with their frames unrotated, as they were saved.
 
 \procedure{Cropping}
 Under \gui{Crop (arcsec)}, enter \gui{X min / max} and \gui{Y min / max} in arcseconds from
@@ -157,26 +175,21 @@ The \gui{Observer separation}\index{Compare Viewpoint!observer separation} line 
 \label{sec:nrgf}
 \index{NRGF}
 
-For coronagraph data the \gui{Coronagraph Tools} card offers two tools:
-\begin{description}
-  \item[NRGF radial filter]\index{NRGF} the normalizing-radial-graded filter
-    \parencite{morgan2006}. It flattens the steep radial fall-off of coronal brightness so that
-    faint CME fronts become visible at all heights. It applies to the plain frame view;
-    difference images already remove the background.
-  \item[AIA 193 Sun in the occulter]\index{AIA 193 Sun in the occulter} for SOHO/LASCO C2 and
-    C3 frames. One tick fills each frame's occulted center with the SDO/AIA 193~Å image nearest
-    its time, so that an eruption on the disk and the CME in the corona are seen together. The whole AIA image is kept, off-limb corona included, at true
-    scale (it is small in C3), and it never covers LASCO's own field of view. The AIA frames
-    come from Helioviewer's JPEG2000 archive, so a day's series builds in seconds.
-    \gui{AIA colormap}, below the tick box, recolors the AIA image at once (AIA passband maps,
-    grey, hot, inferno and others), while the LASCO color map stays under \gui{Display \&
-    Crop}. The layer is also listed in \gui{Overlay Layers}, where its color map, opacity and
-    midtones can be changed. Untick to return to the plain LASCO frames.
-\end{description}
+For coronagraph data the \gui{Coronagraph Tools} card offers \gui{NRGF radial filter}\index{NRGF}, the
+normalizing-radial-graded filter \parencite{morgan2006}. It flattens the steep radial fall-off
+of coronal brightness so that faint CME fronts become visible at all heights. It applies to
+the plain frame view; difference images already remove the background.
 
-Composites are blended each time a frame is drawn, so the color map, contrast sliders, scale,
-NRGF filter and running or base difference keep working on them (in a difference view the AIA
-image is differenced too), and they play, measure and export like plain frames.
+\procedure{AIA 193 Sun in the occulter}
+\index{AIA 193 Sun in the occulter}\index{coronagraph composite!AIA in the occulter}
+For SOHO/LASCO C2 and C3, \gui{AIA 193 Sun in the occulter} fills the occulted center of each
+frame with the SDO/AIA 193~Å image nearest the frame's time, so that an eruption on the disk and
+the CME in the corona are seen together. One tick adds the AIA
+layer from Helioviewer's JP2 archive and builds the composite. The whole AIA image is kept,
+corona included, at true scale, so it is small in C3. \gui{AIA colormap} recolors the AIA image
+at once without rebuilding; the LASCO color map is set in \gui{Display \& Crop}. The AIA layer
+also appears in \gui{Overlay Layers} (Section~\ref{sec:overlay-layers}), where it can be tuned or
+rebuilt.
 
 \section{Overlay layers}
 \label{sec:overlay-layers}
@@ -198,11 +211,12 @@ to the outer corona.
     inner edge stay transparent so that the layer below shows through.
   \item[Time match] how far from each loaded frame's time a layer frame may be taken
     (1--720~min; default 30~min). Widen it for slow cadences or patchy archives.
-  \item[Build Composite] downloads each layer's matching frames and reprojects them onto the
-    loaded series, in the background with a progress bar. The layers are then blended live on
-    every draw, so the display controls keep working, and the result works with the
-    measurement tools, plot export and movie export. A composite built after a crop is cut to
-    the same crop.
+  \item[Build Composite] downloads each layer's matching frames, reprojects them onto the
+    loaded series and blends them, in the background with a progress bar. The result replaces
+    the view and works with the measurement tools, plot export and movie export. The layers
+    are blended each time a frame is drawn, so the view's color map, contrast sliders, scale,
+    NRGF filter and running or base difference keep working on the composite, and changes to a
+    layer's color map, opacity or midtones show at once.
   \item[Clear] drops the composite and restores the originally loaded frames.
 \end{description}
 
@@ -260,15 +274,18 @@ photospheric vector field:
 \begin{description}
   \item[Movie Export card] choose the \gui{Content} (\gui{Frames}, \gui{Running Difference}
     or \gui{Base Difference}\index{base difference}) and the \gui{Format} (\gui{MP4} or \gui{GIF}), and click
-    \gui{Build Movie…}\index{movie export}. Movies play north up, as on screen, and use the
-    playback speed set under the viewer and the current color map, scale, clipping and crop.
-    With \gui{Frame labels (instrument, date, time)} ticked (the default), each frame carries
-    its instrument and UTC observation date and time on a thin stripe along the bottom, and
-    the difference it shows in a running- or base-difference movie; untick it for a clean
-    movie.
+    \gui{Build Movie…}\index{movie export}. Movies use the playback speed set under the viewer and the current
+    color map, scale, clipping and crop, and play north up, as on screen.
+    \gui{Frame labels (instrument, date, time)}\index{movie export!frame labels} (ticked by default) prints each frame's instrument
+    and UTC observation time on a thin stripe along the bottom of the movie; difference movies
+    also say which difference they show. Untick it for a clean movie.
   \item[Export MP4] in the header bar makes a one-click MP4 of the loaded sequence with the
     current display settings.
-  \item[Export Plot] saves the current frame, with its overlays, as an image.
+  \item[Export Plot]\index{export!solar plot} saves the frame on screen as PNG, TIFF, JPG, PDF or SVG. The plot is
+    drawn again into the file rather than copied from the screen: the displayed frame with its
+    color map, contrast, scale, difference mode, zoom or crop, color bar, grid, labels and
+    measurement overlays. PNG, TIFF and JPG are saved at the screen's resolution; PDF and SVG
+    keep the axes and labels as vectors around the image.
   \item[Export Cropped FITS] saves the cropped frames as FITS files.
   \item[Export Regions CSV] saves the active-region table.
 \end{description}

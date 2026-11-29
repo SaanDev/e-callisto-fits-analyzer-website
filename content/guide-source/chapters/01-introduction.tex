@@ -7,9 +7,11 @@
 The \appname{}\index{e-CALLISTO FITS Analyzer} is a cross-platform desktop application for
 visualizing, processing and analyzing solar radio dynamic spectra recorded in FITS format
 by the e-CALLISTO spectrometer network, and for placing those observations in their solar
-and geophysical context. It runs natively on Windows, macOS and Linux (Debian and Ubuntu)
-and is distributed as self-contained installers, so no separate Python installation is
-required.
+and geophysical context. It runs natively on Windows, macOS and Linux (Debian and Ubuntu),
+on x64 and ARM processors, and is distributed as self-contained installers, so no separate
+Python installation is required. A smaller edition for radio data alone, \appname{} Lite, is
+released with it (Section~\ref{sec:lite}). Downloads, tutorials and the illustrated guide are on
+the official website, \url{https://ecallistoanalyzer.org}.
 
 e-CALLISTO\index{e-CALLISTO network} is a world-wide network of CALLISTO radio
 spectrometers that monitors the Sun around the clock \parencite{benz2009}. Each station
@@ -27,11 +29,10 @@ solar radio bursts with an interactive mask. Dedicated tools derive the frequenc
 rate and shock parameters of Type~II bursts and estimate the coronal magnetic field\index{magnetic field} from
 band-split emission. Around this core, the software retrieves archive data from several
 radio instruments, displays X-ray, particle, geomagnetic and coronal mass ejection (CME)
-data for the same interval, analyzes solar images from space-borne observatories, models
-the coronal magnetic field, and reconstructs CMEs in three dimensions. It follows an event to
-Earth with its geomagnetic response, draws the flare, CME and storm catalogs beside the
-spectrum, composes a figure of the whole event, and keeps the radio, solar-image and CME work
-of one event in a single project file.
+data for the same interval, follows the event to the Earth's geomagnetic response, analyzes
+solar images from space-borne observatories, measures features on the solar surface, models
+the coronal magnetic field, and reconstructs CMEs in three dimensions. One project file holds
+the whole analysis.
 
 \section{Capabilities at a glance}
 
@@ -50,16 +51,13 @@ are described in this guide.
     Main window & Application start & Display and process dynamic spectra & \ref{ch:main-window}--\ref{ch:processing} \\
     Type~II analysis & Toolbar; \menu{Analysis} & Burst isolation, maxima, drift and shock parameters & \ref{ch:type-ii} \\
     Band-splitting analysis & \menu{Analysis > Type II Band-splitting} & Compression ratio, Alfvén speed\index{Alfvén speed}, magnetic field & \ref{ch:band-splitting} \\
-    Projects and export & \menu{File} & One project for every window, figures, FITS, reports, batch export & \ref{ch:projects} \\
+    Projects and export & \menu{File} & One project for every window; figures, event figure, FITS, reports, batch export & \ref{ch:projects} \\
     FITS Downloader & \menu{Download}; toolbar & e-CALLISTO archive search, preview and import & \ref{ch:downloader} \\
     Multi-Station Comparison & \menu{View} & Stacked spectra from several stations & \ref{ch:comparison} \\
     Learmonth, STEREO/SWAVES & \menu{Solar Events > Radio Bursts} & Additional radio spectra & \ref{ch:other-radio} \\
-    Solar-event viewers & \menu{Solar Events} & GOES X-rays and protons, Dst, Kp, CME catalog & \ref{ch:solar-events} \\
-    Geomagnetic Response & \menu{Solar Events > Geomagnetic}; sidebar & Dst, Kp, IMF, solar wind and auroral indices around the event & \ref{ch:event-context} \\
-    Event Context Strip & \menu{View} & Flare, CME, DONKI and burst catalogs above the spectrum & \ref{ch:event-context} \\
-    Event Figure & \menu{File > Export As} & One publication figure of the whole event & \ref{ch:event-context} \\
+    Solar-event viewers & \menu{Solar Events}; \menu{View} & GOES X-rays and protons, Dst, Kp, CME catalog, geomagnetic response, event context strip & \ref{ch:solar-events} \\
     SunPy Explorer & \menu{Solar Events > Archives} & Multi-mission archive search and plots & \ref{ch:sunpy} \\
-    Solar Image Analysis & \menu{Analysis > Solar Image Analysis} & Imaging, measurement, CME kinematics, PFSS & \ref{ch:solar-window}--\ref{ch:pfss} \\
+    Solar Image Analysis & \menu{Analysis > Solar Image Analysis} & Imaging, surface lengths and areas, CME kinematics, PFSS & \ref{ch:solar-window}--\ref{ch:pfss} \\
     GCS CME Fitting & \menu{Analysis > GCS CME Fitting…} & 3-D flux-rope and shock reconstruction & \ref{ch:gcs-window}--\ref{ch:gcs-fitting} \\
     \bottomrule
   \end{tabularx}
@@ -80,16 +78,15 @@ The archives behind each retrieval tool are listed in Appendix~\ref{app:data-sou
     \toprule
     \thead{Data} & \thead{Use in the application} \\
     \midrule
-    CALLISTO FITS (\file{.fit}, \file{.fits}, \file{.fit.gz}, \file{.fits.gz}) & Loaded, combined, processed and analyzed in the main window. \\
+    CALLISTO FITS (\file{.fit}, \file{.fits}, \file{.fit.gz}, \file{.fits.gz}) & Loaded, combined, processed and analyzed in the main window; downloaded from the e-CALLISTO or Astrodoncel server (Chapter~\ref{ch:downloader}). \\
     ARTEMIS-IV \texttt{ARTLOOK} FITS & Loaded in the main window with instrument-specific time and intensity scaling (Section~\ref{sec:artemis}). \\
     Learmonth Solar Radio Spectrograph archive & Converted to FIT files and imported (Section~\ref{sec:learmonth}). \\
     STEREO/SWAVES level-2 spectra & Displayed below the CALLISTO spectrum on a shared time axis (Section~\ref{sec:swaves}). \\
     Solar image FITS (SDO/AIA\index{SDO/AIA}, SDO/HMI\index{SDO/HMI}, SOHO/EIT\index{SOHO/EIT}, SOHO/LASCO\index{SOHO/LASCO}, STEREO/SECCHI, GOES/SUVI\index{GOES/SUVI}) & Displayed, processed and measured in Solar Image Analysis (Part~V). \\
-    Helioviewer\index{Helioviewer} JPEG2000 images & Quicklook image sequences and near-real-time previews in Solar Image Analysis (Part~V), the coronagraph images used for GCS fitting (Part~VI), and Event Figure thumbnails. \\
+    Helioviewer\index{Helioviewer} JPEG2000 images & Near-real-time previews and the coronagraph images used for GCS fitting (Part~VI). \\
     Synoptic magnetograms (GONG, HMI, ADAPT) & Boundary condition for PFSS modeling (Chapter~\ref{ch:pfss}). \\
-    GOES XRS and SGPS, Kyoto Dst, GFZ Kp, SOHO/LASCO CME catalog & Context viewers and overlays (Chapter~\ref{ch:solar-events}). \\
-    OMNI, DSCOVR and SWPC solar-wind data; SYM-H and AE indices & Geomagnetic Response (Section~\ref{sec:geomagnetic-response}). \\
-    GOES/SWPC flare list, CDAW CMEs, NASA DONKI, e-CALLISTO burst lists & Event Context Strip, Event Figure and the report's Event Story (Chapter~\ref{ch:event-context}). \\
+    GOES XRS and SGPS, Kyoto Dst and SYM-H, GFZ Kp, SOHO/LASCO CME catalog & Context viewers and overlays (Chapter~\ref{ch:solar-events}). \\
+    OMNI, DSCOVR and SWPC solar wind; NASA DONKI, NOAA SWPC flare and e-CALLISTO burst catalogs & Geomagnetic Response and the event context strip (Sections~\ref{sec:geomagnetic-response} and~\ref{sec:event-strip}). \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -100,10 +97,9 @@ Figure~\ref{fig:workflow} shows how the main components relate to each other. Da
 the main window from local files, the downloaders or a saved project; they are processed
 in the sidebar; analysis windows take the processed spectrum as input; and every stage can
 be saved in a project or exported. The context and imaging tools can be synchronized to
-the time window of the loaded spectrum, and the event-context tools follow the event time
-of the loaded data.
+the time window of the loaded spectrum.
 
-\begin{figure}[!htbp]
+\begin{figure}[tbp]
   \centering
   \begin{tikzpicture}[
       font=\sffamily\footnotesize,
@@ -119,7 +115,7 @@ of the loaded data.
     \node[box, left=of iso] (an) {Burst Analyzer:\\ drift and shock};
     \node[box, left=of an] (bs) {Band-splitting:\\ magnetic field};
     \node[box, below=of an] (out) {Projects, figures,\\ FITS, reports (Ch.~\ref{ch:projects})};
-    \node[ctx, below=of bs] (ctx) {Event context,\\ geomagnetic response};
+    \node[ctx, below=of bs] (ctx) {Solar-event viewers,\\ SunPy Explorer};
     \node[ctx, below=of iso] (img) {Solar Image Analysis,\\ GCS CME Fitting};
     \draw[arr] (src) -- (load);
     \draw[arr] (load) -- (proc);
@@ -139,37 +135,56 @@ of the loaded data.
 
 \section{What is new in version \appversion}
 \label{sec:whats-new}
+\index{what's new}
 
-Version~\appversion{} turns a radio burst into the story of a whole event. It adds or
-substantially extends the following features, all of which are described in this guide:
+This edition of the guide describes version~\appversion. It adds the features of versions~3.2.0
+and~3.3.0 to those of version~3.1.0.
+
+\procedure{New in version 3.3.0}
 \begin{itemize}
-  \item \textbf{One project for every window:} a single \file{.efaproj} file holds the radio
-    analysis, the Solar Image Analysis frames and measurements, and the GCS fits, with the
-    images linked or embedded (Section~\ref{sec:projects});
-  \item \textbf{Geomagnetic Response:} Dst, SYM-H, Kp, the IMF, solar wind and auroral indices
-    from one day before to seven days after the event, as a sidebar card and a window
-    (Section~\ref{sec:geomagnetic-response});
-  \item \textbf{Event Context Strip and Event Figure:} flare, CME, DONKI and burst catalogs
-    above the spectrum, and one composed publication figure of the event
-    (Sections~\ref{sec:event-strip} and~\ref{sec:event-figure});
-  \item \textbf{Project reports} that open with an Event Story and include Solar Image Analysis
-    and GCS sections (Section~\ref{sec:project-report});
-  \item \textbf{Solar Image Analysis:} a choice of full-resolution FITS, reduced-size FITS or
-    JPEG2000 quicklook products, download progress based on the real transfer, the AIA~193~Å
-    Sun in LASCO's occulter, and labelled north-up movies
-    (Chapters~\ref{ch:solar-window} and~\ref{ch:solar-processing});
-  \item \gui{Reset All}, which returns the application to its start-up state
-    (Section~\ref{sec:toolbar}).
+  \item \gui{Length} and \gui{Area} tools and a \gui{Surface} tab in Solar Image Analysis
+    (now v1.8), which measure filament lengths and the areas of sunspots, plage and post-flare
+    arcades corrected for the curvature of the Sun, with umbra/penumbra and custom intensity
+    thresholds, a choice of corrected or as-seen values, recorded tables, tracking through a
+    sequence with differential rotation, and CSV and JSON exports
+    (Section~\ref{sec:surface});
+  \item checked image geometry: the solar radius from \texttt{RSUN\_REF} and \texttt{DSUN\_OBS},
+    cross-checked with \texttt{RSUN\_OBS}, and pixel sizes checked against the image size
+    (Section~\ref{sec:surface-geometry});
+  \item \gui{North Up}, which turns frames stored rotated, such as raw HMI, north up when they
+    load (Section~\ref{sec:north-up});
+  \item a choice of FITS server in the downloader, e-CALLISTO or Astrodoncel
+    (Section~\ref{sec:downloader-server});
+  \item native ARM64 installers for Windows on ARM and Linux arm64, and an update check that
+    offers the installer for the right processor (Chapter~\ref{ch:installation});
+  \item fixes to \gui{Export Plot} in Solar Image Analysis (Section~\ref{sec:solar-movies}), to
+    exported file extensions (Section~\ref{sec:export-figure}), and to measurements on cropped and
+    rotated frames (Section~\ref{sec:surface-geometry}).
 \end{itemize}
-Version~3.1.0 introduced ridge tracking, the selectable power-law time origin and density
-models, the \gui{Timeline} panel, the logarithmic frequency axis, the \gui{Burst List}\index{FITS Downloader!Burst List},
-PFSS modeling and GCS fitting\index{GCS!fitting report}; they are described in the chapters concerned.
+
+\procedure{New in version 3.2.0}
+\begin{itemize}
+  \item one \file{.efaproj} project for every window --- radio analysis, Solar Image Analysis and
+    GCS fitting --- with linked or embedded images (Section~\ref{sec:projects});
+  \item the Geomagnetic Response window and sidebar card, which follow the event to the Earth
+    (Sections~\ref{sec:geomagnetic-response} and~\ref{sec:geomagnetic-card});
+  \item the event context strip of flare, CME, DONKI and burst catalogs above the spectrum, and
+    automatic fetching of the event context (Sections~\ref{sec:event-strip}
+    and~\ref{sec:autofetch});
+  \item the Event Figure composer (Section~\ref{sec:event-figure}) and the Event Story at the
+    start of the project report (Section~\ref{sec:project-report});
+  \item download products in Solar Image Analysis --- full-resolution FITS, reduced-size FITS and
+    JP2 quicklooks --- with download progress that follows the real transfer
+    (Section~\ref{sec:solar-products});
+  \item the AIA 193~Å Sun in the LASCO occulter, live-blended composites and movie frame labels
+    (Chapter~\ref{ch:solar-processing});
+  \item the official website, \url{https://ecallistoanalyzer.org} (Section~\ref{sec:website}),
+    and the first release of \appname{} Lite (Section~\ref{sec:lite}).
+\end{itemize}
 
 \begin{caution}
-  Projects saved by version~\appversion{} cannot be opened by version~3.1. Keep a copy of any
-  project you still need to open in version~3.1 before saving it again. Version~3.1 radio
-  projects open unchanged, and a version~3.1 \file{.ecsolar} Solar Image Analysis session
-  opens as a new, unsaved project.
+  Projects saved by version~3.2.0 or later cannot be opened by version~3.1. Version~\appversion{}
+  opens every project of versions~3.1 and~3.2.0 (Section~\ref{sec:projects}).
 \end{caution}
 
 \section{Citing the software}

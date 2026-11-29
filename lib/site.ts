@@ -27,24 +27,10 @@ export const cloudflareAnalyticsToken = '0afd7ee014204a8bbd865e9157b13881';
 // after a visitor accepts the cookie banner; leave empty to remove both.
 export const googleAnalyticsId = 'G-V06VJQ9X56';
 
-export const version = '3.2.0';
-export const releaseDate = '27 October 2026';
+export const version = '3.3.0';
+export const releaseDate = '29 November 2026';
 export const liteVersion = `${version}-lite`;
-export const upcomingVersion = '3.3.0';
-
-// One published tag contains the full and Lite installers for every platform.
-// Asset selection in lib/downloads.ts distinguishes the editions and platforms.
-export const currentReleases = {
-  Windows: 'v3.2.0',
-  Linux: 'v3.2.0',
-  macOS: 'v3.2.0',
-};
-
-export const currentLiteReleases: Record<keyof typeof currentReleases, string | null> = {
-  Windows: 'v3.2.0',
-  Linux: 'v3.2.0',
-  macOS: 'v3.2.0',
-};
+export const currentReleaseTag = `v${version}`;
 
 export const repo = 'https://github.com/SaanDev/e-Callisto_FITS_Analyzer';
 export const links = {
@@ -59,12 +45,14 @@ export const links = {
 };
 
 export const guidePdf = {
-  version: '3.2.0',
-  href: '/docs/e-CALLISTO_FITS_Analyzer_User_Guide_v3.2.0.pdf',
-  filename: 'e-CALLISTO_FITS_Analyzer_User_Guide_v3.2.0.pdf',
+  version: '3.3.0',
+  href: '/docs/e-CALLISTO_FITS_Analyzer_User_Guide_v3.3.0.pdf',
+  filename: 'e-CALLISTO_FITS_Analyzer_User_Guide_v3.3.0.pdf',
   edition: 'Second edition',
-  pages: 196,
-  chapters: 22,
-  figures: 71,
-  size: '41.0 MB',
+  date: 'November 2026',
+  published: '2026-11',
+  pages: 203,
+  chapters: 21,
+  figures: 74,
+  size: '42.7 MB',
 };

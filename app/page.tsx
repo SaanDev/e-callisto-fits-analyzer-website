@@ -5,7 +5,7 @@ import { InstallerDownloadCount } from '@/components/stats-band';
 import { GitHubIcon } from '@/components/icons';
 import EditionComparison from '@/components/edition-comparison';
 import JsonLd from '@/components/json-ld';
-import { asset, links, upcomingVersion, version } from '@/lib/site';
+import { asset, links, version } from '@/lib/site';
 import { pageMetadata, siteName, defaultDescription, websiteData, softwareData } from '@/lib/seo';
 
 export const metadata = pageMetadata({ title: `${siteName} · Solar radio burst analysis software`, absoluteTitle: true, description: defaultDescription, path: '/' });
@@ -20,7 +20,7 @@ const faqs = [
   { q: 'Which edition should I choose?', a: 'Choose Analyzer Lite for a lightweight CALLISTO radio workflow, including spectrum processing, burst measurements and exports. Choose the full analyzer for solar imaging, PFSS, GCS CME fitting, SWAVES and space-weather context. Both editions are available for Windows, Linux and macOS.', link: ['Compare editions and downloads', '/download/#editions'] },
   { q: 'What is e-CALLISTO FITS Analyzer?', a: 'e-CALLISTO FITS Analyzer is a free, open-source desktop application for Windows, macOS and Linux. It visualizes, processes and analyzes the solar radio dynamic spectra recorded by the e-CALLISTO spectrometer network, together with solar images from SDO, SOHO and STEREO.', link: ['Introduction', '/guide/introduction/'] },
   { q: 'How do I open an e-CALLISTO FITS file?', a: 'Use File > Open (Ctrl+O) or drag the files onto the main window. The analyzer reads .fit and .fits files, compressed or not, and merges consecutive files into one continuous dynamic spectrum.', link: ['Opening and combining data', '/guide/opening-data/'] },
-  { q: 'Where can I get e-CALLISTO data?', a: 'The built-in downloader retrieves FITS files directly from the e-CALLISTO archive, for one station or for every station that observed an event, and browses the Monstein burst list. Learmonth and STEREO/WAVES data are available too.', link: ['The e-CALLISTO FITS downloader', '/guide/downloader/'] },
+  { q: 'Where can I get e-CALLISTO data?', a: 'The built-in downloader retrieves FITS files from the e-CALLISTO archive or Astrodoncel for one station or every station that observed an event. It also browses the Monstein burst list. Learmonth and STEREO/WAVES data are available too.', link: ['The e-CALLISTO FITS downloader', '/guide/downloader/'] },
   { q: 'Can it remove the background and radio interference?', a: 'Yes. Subtract a mean, median or median (dB) background, clip noise and clean radio-frequency interference (RFI) to bring out faint solar radio bursts in the spectrogram.', link: ['Viewing and processing tools', '/guide/processing-tools/'] },
   { q: 'How do I measure a Type II radio burst?', a: 'Isolate the burst, extract or track its intensity maxima and fit its backbone. The analyzer derives the drift rate, shock speed and shock height with five coronal density models, and the magnetic field from band splitting.', link: ['Type II burst analysis', '/guide/type-ii/'] },
   { q: 'Do I need Python, and is it free?', a: 'No separate Python installation is needed: the installers for Windows, macOS and Linux include everything the analyzer uses. It is free and open source under the MIT license.', link: ['Installation and startup', '/guide/installation/'] },
@@ -36,7 +36,7 @@ export default function Home() {
     <section className="product-hero" aria-labelledby="home-title">
       <div className="wrap hero-grid">
         <div className="hero-content">
-          <Link className="product-release" href="/download/#upcoming"><span>COMING SOON</span>v{upcomingVersion} · Solar measurements &amp; ARM64<ArrowRight size={14} /></Link>
+          <Link className="product-release" href="/download/#whats-new"><span>AVAILABLE NOW</span>v{version} · Solar measurements &amp; ARM64<ArrowRight size={14} /></Link>
           <h1 id="home-title"><span className="product-name">e-CALLISTO FITS Analyzer</span>Solar radio data.<br /><em>Scientific clarity.</em></h1>
           <p className="product-lede">Turn solar observations into scientific insight. Explore dynamic spectra, measure radio bursts and connect the full story of a solar eruption in one desktop toolkit.</p>
           <div className="actions">
@@ -99,7 +99,7 @@ export default function Home() {
         <p>A focused radio workflow or the complete solar analysis toolkit. Choose what fits your research, on any supported platform.</p>
       </div>
       <EditionComparison />
-      <div className="home-release-note"><span className="tag">v{version}</span><p>New in this release: connected projects, event context and multi-panel figures.</p><Link className="text-link" href="/download/#whats-new">See what’s new<ArrowRight size={15} /></Link></div>
+      <div className="home-release-note"><span className="tag">v{version}</span><p>Measure features on the solar surface, choose a FITS server and run natively on Windows or Linux ARM64.</p><Link className="text-link" href="/download/#whats-new">See what’s new<ArrowRight size={15} /></Link></div>
     </section>
 
     <section className="section band home-resources" aria-labelledby="resources-title">

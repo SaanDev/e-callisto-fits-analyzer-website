@@ -2,7 +2,7 @@
 %% Layout and markup for the e-CALLISTO FITS Analyzer User Guide.
 %% Compile with pdfLaTeX + Biber + MakeIndex (the Overleaf default toolchain).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ecallisto-handbook}[2026/10/05 v1.0 e-CALLISTO FITS Analyzer handbook style]
+\ProvidesPackage{ecallisto-handbook}[2026/11/27 v1.1 e-CALLISTO FITS Analyzer handbook style]
 
 % ---------------------------------------------------------------------------
 % Fonts: Libertinus Serif (text), Libertinus Sans (headings, interface
@@ -24,7 +24,6 @@
 \newunicodechar{↗}{\ensuremath{\nearrow}}
 \newunicodechar{α}{\ensuremath{\alpha}}
 \newunicodechar{κ}{\ensuremath{\kappa}}
-\newunicodechar{β}{\ensuremath{\beta}}
 \newunicodechar{ε}{\ensuremath{\varepsilon}}
 \newunicodechar{σ}{\ensuremath{\sigma}}
 \newunicodechar{≤}{\ensuremath{\leq}}
@@ -33,6 +32,9 @@
 \newunicodechar{″}{\ensuremath{''}}
 \newunicodechar{−}{\ensuremath{-}}
 \newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
 
 % ---------------------------------------------------------------------------
 % Colors
@@ -173,7 +175,7 @@
 
 \newcommand{\Rsun}{\ensuremath{R_\odot}}
 \newcommand{\appname}{e-CALLISTO FITS Analyzer}
-\newcommand{\appversion}{3.2.0}
+\newcommand{\appversion}{3.3.0}
 \newcommand{\thead}[1]{\textsf{\bfseries\small #1}}
 \newcommand{\callout}[1]{\tikz[baseline=(c.base)]\node[circle, draw=cautionc,
   line width=0.8pt, text=cautionc, inner sep=0.8pt, minimum size=1.15em,
@@ -240,8 +242,8 @@
   bookmarksnumbered=true, bookmarksopen=true, bookmarksopenlevel=1,
   pdftitle={e-CALLISTO FITS Analyzer User Guide},
   pdfauthor={Sahan S Liyanage},
-  pdfsubject={User guide for the e-CALLISTO FITS Analyzer, version 3.2.0},
-  pdfkeywords={e-CALLISTO, solar radio, dynamic spectrum, type II burst, CME, GCS, PFSS, geomagnetic storm, space weather}}
+  pdfsubject={User guide for the e-CALLISTO FITS Analyzer, version 3.3.0},
+  pdfkeywords={e-CALLISTO, solar radio, dynamic spectrum, type II burst, CME, GCS, PFSS, sunspot area, geomagnetic response}}
 \RequirePackage{bookmark}
 \urlstyle{same}
 
