@@ -32,7 +32,7 @@ export default function SiteFooter() {
       </div>
       <div className="footer-spectrum" aria-hidden="true" />
       <div className="footer-bottom">
-        <span>© 2026 Sahan S Liyanage · Astronomical and Space Science Unit, University of Colombo</span>
+        <span>© 2026 Sahan S Liyanage · Astronomical and Space Science Unit, Department of Physics, University of Colombo</span>
         <div className="footer-meta">
           <Link href="/privacy/">Privacy</Link>
           <CookieSettingsButton />
