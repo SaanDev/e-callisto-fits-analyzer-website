@@ -5,21 +5,21 @@
     "url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/tag/v3.3.0",
     "assets": [
       {
-        "name": "e-callisto-fits-analyzer_3.3.0-lite_amd64.deb",
+        "name": "e-callisto-fits-analyzer_3.3.0_lite_amd64.deb",
         "size": 12628550,
-        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-callisto-fits-analyzer_3.3.0-lite_amd64.deb",
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-callisto-fits-analyzer_3.3.0_lite_amd64.deb",
         "digest": "sha256:f09f3de226203896d9f97f7812cd154d42d81cf0fbde63ecf4f98f87bd640ce7"
       },
       {
-        "name": "e-callisto-fits-analyzer_3.3.0-lite_arm64.deb",
+        "name": "e-callisto-fits-analyzer_3.3.0_lite_arm64.deb",
         "size": 11885218,
-        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-callisto-fits-analyzer_3.3.0-lite_arm64.deb",
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-callisto-fits-analyzer_3.3.0_lite_arm64.deb",
         "digest": "sha256:66198b4225cbbca6ada38ffbecb97ba4a5835d8e069df50b39a556c4e08fd2be"
       },
       {
-        "name": "e-callisto-fits-analyzer_3.3.0-lite_macOS_arm64.dmg",
+        "name": "e-callisto-fits-analyzer_3.3.0_macOS_lite_arm64.dmg",
         "size": 15460705,
-        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-callisto-fits-analyzer_3.3.0-lite_macOS_arm64.dmg",
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-callisto-fits-analyzer_3.3.0_macOS_lite_arm64.dmg",
         "digest": "sha256:0e1322f95b18950c7ed39df663e166636184260d7831be15f163cea1e4472aa4"
       },
       {
@@ -41,21 +41,21 @@
         "digest": "sha256:afabe9af798ad23484a6a09278dae062869e4ff5228e37506ba928c8467dd32a"
       },
       {
-        "name": "e-CALLISTO_FITS_Analyzer_v3.3.0-lite_arm64_Setup.exe",
+        "name": "e-CALLISTO_FITS_Analyzer_v3.3.0_Setup_lite_arm64.exe",
         "size": 11313675,
-        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-CALLISTO_FITS_Analyzer_v3.3.0-lite_arm64_Setup.exe",
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-CALLISTO_FITS_Analyzer_v3.3.0_Setup_lite_arm64.exe",
         "digest": "sha256:3a533b5a7b22a829872a73830a253d050c3c28f53fb7d948338ec1f72113ff72"
       },
       {
-        "name": "e-CALLISTO_FITS_Analyzer_v3.3.0-lite_Setup.exe",
+        "name": "e-CALLISTO_FITS_Analyzer_v3.3.0_Setup_lite.exe",
         "size": 12185145,
-        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-CALLISTO_FITS_Analyzer_v3.3.0-lite_Setup.exe",
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-CALLISTO_FITS_Analyzer_v3.3.0_Setup_lite.exe",
         "digest": "sha256:96002d83ead36e401894c432743fb03adf56df4d955c5070e82a1684732339e7"
       },
       {
-        "name": "e-CALLISTO_FITS_Analyzer_v3.3.0_arm64_Setup.exe",
+        "name": "e-CALLISTO_FITS_Analyzer_v3.3.0_Setup_arm64.exe",
         "size": 139263426,
-        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-CALLISTO_FITS_Analyzer_v3.3.0_arm64_Setup.exe",
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.3.0/e-CALLISTO_FITS_Analyzer_v3.3.0_Setup_arm64.exe",
         "digest": "sha256:2a263361971d0f175efcd6da6ec6283e3baaecf4c400c9f9159442a812f5be16"
       },
       {
@@ -65,7 +65,7 @@
         "digest": "sha256:f735910e37f77f902101b4fbfa6025fc6eafbe6d2045009d99cbf8284272b550"
       }
     ],
-    "verification": "Size and SHA-256 from the GitHub release assets API, 2026-11-29."
+    "verification": "Size and SHA-256 from the GitHub release assets API, 2026-12-19."
   },
   {
     "tag": "v3.2.0",
