@@ -77,7 +77,7 @@ export const notes = [
 
 // v3.2.0 highlights condensed from the published GitHub release notes.
 // Full notes: public/docs/release-notes/RELEASE_NOTES_v3.2.0.md.
-export const previousReleaseHighlights: Highlight[] = [
+export const highlightsV320: Highlight[] = [
   { id: 'lite', title: 'Introducing Analyzer Lite', items: [
     ['A lighter CALLISTO workspace', 'A native Rust edition for fast, lightweight radio analysis, with the same familiar interface as the full app.'],
     ['Keep your radio analysis', 'FITS combining, background subtraction, RFI cleaning, ridge tracking, Type II analysis, batch processing and station comparison.'],
@@ -125,7 +125,7 @@ export const previousReleaseHighlights: Highlight[] = [
 ];
 
 // v3.3.0 highlights condensed from the analyzer repository's release notes.
-export const releaseHighlights: Highlight[] = [
+export const highlightsV330: Highlight[] = [
   { id: 'surface', title: 'Solar-surface measurements', tone: 'solar', items: [
     ['Measure lengths and areas', 'Trace filaments and outline sunspots or post-flare arcades in Solar Image Analysis v1.8. Correct for foreshortening and compare surface measurements with values as seen in the image.'],
     ['Track features over time', 'Carry shapes across frames, optionally rotating them with the Sun. Graph the changes and export a CSV or a JSON file with measurement provenance.'],
@@ -137,5 +137,21 @@ export const releaseHighlights: Highlight[] = [
   { id: 'downloader', title: 'Two FITS servers', items: [
     ['Choose your server', 'Download FITS files from the e-CALLISTO archive or Astrodoncel in the full analyzer and Lite.'],
     ['Keep sources traceable', 'The downloader remembers your choice, keeps each server’s cache separate and checks that newly downloaded FITS files are readable before caching them.'],
+  ] },
+];
+
+// v3.3.1 highlights from the published GitHub release.
+export const releaseHighlights: Highlight[] = [
+  { id: 'surface', title: 'Subpixel area measurements', tone: 'solar', items: [
+    ['Polygon and Freehand lasso', 'Both tools now work with Subpixel 4×4 boundaries in Solar Image Analysis.'],
+    ['Partial pixels', 'Each pixel along the edge contributes only the fraction covered by your outline, just as it does for ellipses and rectangles.'],
+  ] },
+  { id: 'updates', title: 'Update downloads', items: [
+    ['Confirm before closing', 'If you quit during an update, choose No to keep downloading. If you stop the download, the app removes the partial file.'],
+    ['Installer selection', 'Revised filenames help older versions find the full x64 installer when checking for updates.'],
+  ] },
+  { id: 'donate', title: 'Support the project', items: [
+    ['Full analyzer and Lite', 'Choose Donate on the toolbar or in the About menu to open the developer’s GitHub Sponsors page.'],
+    ['Copy the link', 'If the browser can’t open, the app displays the address so you can copy it.'],
   ] },
 ];

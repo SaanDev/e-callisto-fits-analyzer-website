@@ -36,7 +36,7 @@ export default function Home() {
     <section className="product-hero" aria-labelledby="home-title">
       <div className="wrap hero-grid">
         <div className="hero-content">
-          <Link className="product-release" href="/download/#whats-new"><span>AVAILABLE NOW</span>v{version} · Solar measurements &amp; ARM64<ArrowRight size={14} /></Link>
+          <Link className="product-release" href="/download/#whats-new"><span>AVAILABLE NOW</span>v{version} · Solar area measurement fix<ArrowRight size={14} /></Link>
           <h1 id="home-title"><span className="product-name">e-CALLISTO FITS Analyzer</span>Solar radio data.<br /><em>Scientific clarity.</em></h1>
           <p className="product-lede">Turn solar observations into scientific insight. Explore dynamic spectra, measure radio bursts and connect the full story of a solar eruption in one desktop toolkit.</p>
           <div className="actions">
@@ -99,7 +99,7 @@ export default function Home() {
         <p>A focused radio workflow or the complete solar analysis toolkit. Choose what fits your research, on any supported platform.</p>
       </div>
       <EditionComparison />
-      <div className="home-release-note"><span className="tag">v{version}</span><p>Measure features on the solar surface, choose a FITS server and run natively on Windows or Linux ARM64.</p><Link className="text-link" href="/download/#whats-new">See what’s new<ArrowRight size={15} /></Link></div>
+      <div className="home-release-note"><span className="tag">v{version}</span><p>This update fixes subpixel area measurements and adds a Donate button to both editions.</p><Link className="text-link" href="/download/#whats-new">See what’s new<ArrowRight size={15} /></Link></div>
     </section>
 
     <section className="section band home-resources" aria-labelledby="resources-title">

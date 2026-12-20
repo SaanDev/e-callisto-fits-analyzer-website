@@ -91,13 +91,13 @@ The showcase movies use VP9 WebM and play inline, muted and looping, without nat
 ffmpeg -i example.mp4 -an -c:v libvpx-vp9 -crf 32 -b:v 0 -deadline good -cpu-used 2 -pix_fmt yuv420p public/showcase/example.webm
 ```
 
-The download links for both editions use the shared GitHub release tag `v3.3.0`. `releases-verified.json` records all ten installers with their exact names, URLs, sizes and SHA-256 digests from the GitHub release assets API, checked 2026-12-19. Windows and Linux have x64 and ARM64 builds for both editions. Both macOS editions support macOS 13 Ventura or later on Apple silicon.
+The download links for both editions use the shared GitHub release tag `v3.3.1`. `releases-verified.json` records all ten installers with their exact names, URLs, sizes and SHA-256 digests from the GitHub release assets API, checked 2026-12-20. Windows and Linux have x64 and ARM64 builds for both editions. Both macOS editions support macOS 13 Ventura or later on Apple silicon.
 
 The v3.3.0 second edition of the user guide has 203 pages, 21 chapters and 74 figures. Its web edition includes solar-surface measurements, the FITS server selector and updated installation instructions. PDFs for v3.1.0 and v3.2.0 remain available at their original URLs.
 
-### v3.3.0 and Analyzer Lite
+### v3.3.1 and Analyzer Lite
 
-The home and download pages present the full analyzer and the Rust-based Analyzer Lite. `releaseHighlights` in `lib/release-notes.ts` supplies the current highlights. The full notes are in `public/docs/release-notes/RELEASE_NOTES_v3.3.0.md`.
+The home and download pages present the full analyzer and the Rust-based Analyzer Lite. `releaseHighlights` in `lib/release-notes.ts` supplies the current highlights. The full notes are in `public/docs/release-notes/RELEASE_NOTES_v3.3.1.md`.
 
 `lib/downloads.ts` matches published installers by operating system, architecture and edition. The download page shows an unavailable state if a matching asset is missing and lists past shared and per-platform release tags.
 

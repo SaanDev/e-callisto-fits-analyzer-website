@@ -27,8 +27,8 @@ export const cloudflareAnalyticsToken = '0afd7ee014204a8bbd865e9157b13881';
 // after a visitor accepts the cookie banner; leave empty to remove both.
 export const googleAnalyticsId = 'G-V06VJQ9X56';
 
-export const version = '3.3.0';
-export const releaseDate = '29 November 2026';
+export const version = '3.3.1';
+export const releaseDate = '20 December 2026';
 export const liteVersion = `${version}-lite`;
 export const currentReleaseTag = `v${version}`;
 

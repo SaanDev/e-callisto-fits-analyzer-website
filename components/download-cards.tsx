@@ -18,7 +18,7 @@ const platforms: {
   ] },
   { os: 'Linux', ext: '.deb', Icon: Terminal, builds: [
     { architecture: 'x64', label: 'x64', requirements: 'Debian / Ubuntu (amd64)' },
-    { architecture: 'arm64', label: 'ARM64', requirements: 'Debian / Ubuntu (arm64)', fullRequirements: 'Ubuntu 24.04 or later (glibc 2.39+)' },
+    { architecture: 'arm64', label: 'ARM64', requirements: 'Ubuntu 24.04 or later', fullRequirements: 'Ubuntu 24.04 or later (glibc 2.39+)' },
   ] },
   { os: 'macOS', ext: '.dmg', Icon: Laptop, builds: [
     { architecture: 'arm64', label: 'Apple silicon', requirements: 'macOS 13 Ventura or later' },

@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { Monitor, Terminal, Laptop, Wrench, Info, BookOpen, ArrowRight, Activity, Box, Orbit, Image as ImageIcon, FolderOpen, Satellite, Sparkles, Zap, CalendarRange, PanelsTopLeft, Earth, Ruler } from 'lucide-react';
+import { Monitor, Terminal, Laptop, Wrench, Info, BookOpen, ArrowRight, Activity, Box, Orbit, Image as ImageIcon, FolderOpen, Satellite, Sparkles, Zap, CalendarRange, PanelsTopLeft, Earth, Ruler, Heart, Download } from 'lucide-react';
 import PageIntro from '@/components/page-intro';
 import DownloadCards from '@/components/download-cards';
 import EditionComparison from '@/components/edition-comparison';
 import releases from '@/releases-verified.json';
-import { highlights, previousReleaseHighlights, releaseHighlights, fixes, notes, patchReleases } from '@/lib/release-notes';
+import { type Highlight, highlights, highlightsV320, highlightsV330, releaseHighlights, fixes, notes, patchReleases } from '@/lib/release-notes';
 import { asset, currentReleaseTag, links, releaseDate, version, liteVersion, guidePdf } from '@/lib/site';
 import JsonLd from '@/components/json-ld';
 import { pageMetadata, softwareData } from '@/lib/seo';
@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
   path: '/download/',
 });
 
-const icons = { lite: Zap, context: CalendarRange, composer: PanelsTopLeft, geomagnetic: Earth, archives: Satellite, projects: FolderOpen, reports: BookOpen, imaging: ImageIcon, reset: Sparkles, radio: Activity, gcs: Box, solar: Orbit, figures: ImageIcon, files: FolderOpen, downloader: Satellite, surface: Ruler };
+const icons = { lite: Zap, context: CalendarRange, composer: PanelsTopLeft, geomagnetic: Earth, archives: Satellite, projects: FolderOpen, reports: BookOpen, imaging: ImageIcon, reset: Sparkles, radio: Activity, gcs: Box, solar: Orbit, figures: ImageIcon, files: FolderOpen, downloader: Satellite, surface: Ruler, updates: Download, donate: Heart };
 
 const platformNames: Record<string, string> = { windows: 'Windows', macos: 'macOS', linux: 'Linux', appimage: 'AppImage' };
 
@@ -26,6 +26,19 @@ const previous = Object.values(releases.reduce<Record<string, { version: string;
   all[version].platforms.push({ name: platform ? platformNames[platform.toLowerCase()] ?? platform : 'All installers', url: r.url });
   return all;
 }, {}));
+
+function HighlightGrid({ entries }: { entries: Highlight[] }) {
+  return <div className="highlight-grid">
+    {entries.map((h, i) => {
+      const Icon = icons[h.id as keyof typeof icons] ?? Sparkles;
+      return <article key={h.id} className={'highlight spotlight' + (h.tone ? ' ' + h.tone : '')} data-reveal style={{ '--delay': `${(i % 3) * 80}ms` } as React.CSSProperties}>
+        <span className="card-icon"><Icon size={20} /></span>
+        <h3>{h.title}</h3>
+        <ul>{h.items.map(([title, body]) => <li key={title}><strong>{title}.</strong> {body}</li>)}</ul>
+      </article>;
+    })}
+  </div>;
+}
 
 export default function Downloads() {
   return <>
@@ -47,7 +60,7 @@ export default function Downloads() {
       <EditionComparison detailed />
       <div className="notice" data-reveal>
         <strong>Opening projects from older versions?</strong>
-        <p>v{version} opens v3.2.0 projects and v3.1 radio projects. Solar frames in earlier projects reopen with their saved orientation. Keep a copy if you also need to open the project in v3.1.</p>
+        <p>v{version} opens v3.3.0 and v3.2.0 projects, as well as v3.1 radio projects. Projects you save in v{version} also open in v3.3.0. Solar frames keep their saved orientation. Keep a copy if you also need to open the project in v3.1.</p>
       </div>
     </section>
 
@@ -117,21 +130,24 @@ export default function Downloads() {
 
     <section className="section wrap" id="whats-new">
       <div className="section-heading" data-reveal>
-        <div><span className="eyebrow">What’s new in v{version}</span><h2 id="upcoming">Measure features on the solar surface.</h2></div>
-        <p>Measure and track solar features in the full analyzer. Both editions add a choice of FITS servers and native Windows and Linux ARM64 builds.</p>
+        <div><span className="eyebrow">What’s new in v{version}</span><h2 id="upcoming">Solar measurement and update fixes.</h2></div>
+        <p>The full analyzer can now measure irregular areas with subpixel boundaries. Both editions also include a Donate button for anyone who wants to support the project.</p>
       </div>
-      <div className="highlight-grid">
-        {releaseHighlights.map((h, i) => {
-          const Icon = icons[h.id as keyof typeof icons] ?? Sparkles;
-          return <article key={h.id} className={'highlight spotlight' + (h.tone ? ' ' + h.tone : '')} data-reveal style={{ '--delay': `${(i % 3) * 80}ms` } as React.CSSProperties}>
-            <span className="card-icon"><Icon size={20} /></span><h3>{h.title}</h3>
-            <ul>{h.items.map(([title, body]) => <li key={title}><strong>{title}.</strong> {body}</li>)}</ul>
-          </article>;
-        })}
-      </div>
+      <HighlightGrid entries={releaseHighlights} />
       <div className="actions" style={{ marginTop: 28 }} data-reveal>
         <a className="button" href={asset(`/docs/release-notes/RELEASE_NOTES_v${version}.md`)} download><BookOpen size={17} />Download v{version} release notes</a>
         <Link className="button" href="/guide/introduction/#sec:whats-new"><BookOpen size={17} />Read the v{guidePdf.version} user guide</Link>
+      </div>
+    </section>
+
+    <section className="section wrap" id="v3-3-0">
+      <div className="section-heading" data-reveal>
+        <div><span className="eyebrow">What’s new in v3.3.0</span><h2>Measure features on the solar surface.</h2></div>
+        <p>Measure and track solar features in the full analyzer. Both editions add a choice of FITS servers and native Windows and Linux ARM64 builds.</p>
+      </div>
+      <HighlightGrid entries={highlightsV330} />
+      <div className="actions" style={{ marginTop: 28 }} data-reveal>
+        <a className="button" href={asset('/docs/release-notes/RELEASE_NOTES_v3.3.0.md')} download><BookOpen size={17} />Download v3.3.0 release notes</a>
       </div>
     </section>
 
@@ -140,15 +156,7 @@ export default function Downloads() {
         <div><span className="eyebrow">What’s new in v3.2.0</span><h2>From a radio burst<br />to the whole event.</h2></div>
         <p>One project for the whole event, expanded geomagnetic analysis, event figures, richer reports and new solar imaging tools, alongside the first Analyzer Lite release.</p>
       </div>
-      <div className="highlight-grid">
-        {previousReleaseHighlights.map((h, i) => {
-          const Icon = icons[h.id as keyof typeof icons] ?? Sparkles;
-          return <article key={h.id} className={'highlight spotlight' + (h.tone ? ' ' + h.tone : '')} data-reveal style={{ '--delay': `${(i % 3) * 80}ms` } as React.CSSProperties}>
-            <span className="card-icon"><Icon size={20} /></span><h3>{h.title}</h3>
-            <ul>{h.items.map(([title, body]) => <li key={title}><strong>{title}.</strong> {body}</li>)}</ul>
-          </article>;
-        })}
-      </div>
+      <HighlightGrid entries={highlightsV320} />
       <div className="actions" style={{ marginTop: 28 }} data-reveal>
         <a className="button" href={asset('/docs/release-notes/RELEASE_NOTES_v3.2.0.md')} download><BookOpen size={17} />Download v3.2.0 release notes</a>
       </div>
@@ -167,16 +175,7 @@ export default function Downloads() {
           <p>Both current editions support macOS 13 Ventura or later on Apple silicon. Everything below arrived in v3.1.0.</p>
         </div>
       </div>
-      <div className="highlight-grid">
-        {highlights.map((h, i) => {
-          const Icon = icons[h.id as keyof typeof icons] ?? Sparkles;
-          return <article key={h.id} className={'highlight spotlight' + (h.tone ? ' ' + h.tone : '')} data-reveal style={{ '--delay': `${(i % 3) * 80}ms` } as React.CSSProperties}>
-            <span className="card-icon"><Icon size={20} /></span>
-            <h3>{h.title}</h3>
-            <ul>{h.items.map(([title, body]) => <li key={title}><strong>{title}.</strong> {body}</li>)}</ul>
-          </article>;
-        })}
-      </div>
+      <HighlightGrid entries={highlights} />
       <div className="cards two" style={{ marginTop: 20 }}>
         <article className="card" data-reveal>
           <h3 style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 0 }}><Wrench size={19} />Fixes and improvements in v3.1.0</h3>
