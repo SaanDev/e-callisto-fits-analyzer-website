@@ -95,11 +95,13 @@ The download links for both editions use the shared GitHub release tag `v3.3.1`.
 
 The v3.3.0 second edition of the user guide has 203 pages, 21 chapters and 74 figures. Its web edition includes solar-surface measurements, the FITS server selector and updated installation instructions. PDFs for v3.1.0 and v3.2.0 remain available at their original URLs.
 
-### v3.3.1 and Analyzer Lite
+### Stable v3.3.1 and pre-release v3.4.0-beta
 
 The home and download pages present the full analyzer and the Rust-based Analyzer Lite. `releaseHighlights` in `lib/release-notes.ts` supplies the current highlights. The full notes are in `public/docs/release-notes/RELEASE_NOTES_v3.3.1.md`.
 
-`lib/downloads.ts` matches published installers by operating system, architecture and edition. The download page shows an unavailable state if a matching asset is missing and lists past shared and per-platform release tags.
+The home page links to the beta highlights at `/download/#beta` and installers at `/download/#beta-downloads`. The beta uses its own `betaReleaseTag`, `betaReleaseDate` and `betaHighlights`. The [GitHub pre-release](https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/tag/v3.4.0-beta) supplied all 18 installer records on 2026-12-21, including Linux RPM and AppImage builds for both editions and architectures.
+
+`lib/downloads.ts` defaults to stable and matches installers by release channel, operating system, architecture, edition and Linux package format. The download page shows an unavailable state if a matching asset is missing. Both featured releases are excluded from the previous releases list.
 
 ### Updating the user guide
 
@@ -119,9 +121,9 @@ The web edition is generated from the LaTeX source with [Pandoc](https://pandoc.
 
 ### Publishing a new release
 
-For shared tags such as `v3.3.0`, retrieve the published release from `https://api.github.com/repos/SaanDev/e-Callisto_FITS_Analyzer/releases/tags/<tag>`. Confirm it is neither a draft nor a prerelease, then record the published installers in one `releases-verified.json` entry using their exact asset metadata. Keep earlier records for the release history.
+For shared tags such as `v3.3.0`, retrieve the published release from `https://api.github.com/repos/SaanDev/e-Callisto_FITS_Analyzer/releases/tags/<tag>`. Confirm the release is published and its `prerelease` flag matches the intended channel, then record the published installers in one `releases-verified.json` entry using their exact asset metadata. Keep earlier records for the release history.
 
-Update `version` and `releaseDate` in `lib/site.ts`, the package version, the highlights and the downloadable release notes. Keep the user guide version independent until a new guide is published. Run `npm run typecheck`, `npm run lint`, `python3 scripts/verify-handbook.py` and `npm run build`.
+For stable releases, update `version` and `releaseDate` in `lib/site.ts` and the package version. For pre-releases, update only the beta constants. Refresh the corresponding highlights and downloadable release notes. Keep the user guide version independent until a new guide is published. Run `npm run typecheck`, `npm run lint`, `python3 scripts/verify-handbook.py` and `npm run build`.
 
 `scripts/prepare-release.py` is the legacy local-installer helper for per-platform tags.
 

@@ -1,5 +1,120 @@
 [
   {
+    "tag": "v3.4.0-beta",
+    "prerelease": true,
+    "url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/tag/v3.4.0-beta",
+    "assets": [
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_amd64.AppImage",
+        "size": 406469112,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_amd64.AppImage",
+        "digest": "sha256:f05e3cc3ea744914f2f17289100cbb7b487dccc856caff473c81ca7e78dfd7d5"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_amd64.deb",
+        "size": 443235276,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_amd64.deb",
+        "digest": "sha256:6a84fbcaedd072536a5c1a217d9b9e203281251bf4552aaf6f8100cb0372cd2a"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_amd64.rpm",
+        "size": 443074678,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_amd64.rpm",
+        "digest": "sha256:508db3f132def13913f36a3875f86b5a520b3339c4b75e904d31a794f291cf5b"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_arm64.AppImage",
+        "size": 376556040,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_arm64.AppImage",
+        "digest": "sha256:e4f11ce2deecfdc4860dbbeaa28c84f73b19881d9707472f25bcf1eee2351243"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_arm64.deb",
+        "size": 411512410,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_arm64.deb",
+        "digest": "sha256:b3ebe9a5bf3e6e5ae8b5290a2b9a0341ef0d76689dfbf1af2c4eadbb5185fbd3"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_arm64.rpm",
+        "size": 411382396,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_arm64.rpm",
+        "digest": "sha256:0ef2189a81fa59653789162cf5b8c9ca4355e0cd5a8c4fd4e396924ce1b813b4"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_lite_amd64.AppImage",
+        "size": 15841784,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_lite_amd64.AppImage",
+        "digest": "sha256:0d6df06e6b428bcb65582eebff392dffe2affcae253be40c81562b50503d373c"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_lite_amd64.deb",
+        "size": 12634774,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_lite_amd64.deb",
+        "digest": "sha256:bb8df2a73bfca7e04c08baea161beeb76e877d9e8a966003d1c1c6684d6a3983"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_lite_amd64.rpm",
+        "size": 16101615,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_lite_amd64.rpm",
+        "digest": "sha256:42b2b68070c2501fcfe1e010ba412d2a2b10b47c397b173892050ffcb80373be"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_lite_arm64.AppImage",
+        "size": 14838280,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_lite_arm64.AppImage",
+        "digest": "sha256:b230b71b043a359b8ef577ea5bd2476c8f95825d04461e6220e60ec3bd25f64f"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_lite_arm64.deb",
+        "size": 11921346,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_lite_arm64.deb",
+        "digest": "sha256:e7991f477646f79af9561d2ca41e1ffe5569399a4060f01d54d34a5d91ba8e2d"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_lite_arm64.rpm",
+        "size": 15121547,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_lite_arm64.rpm",
+        "digest": "sha256:bd01611398dc1048a9e6a35470abedbddbfc951811ec74498d9d084ad7131e5d"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_macOS_arm64.dmg",
+        "size": 478572032,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_macOS_arm64.dmg",
+        "digest": "sha256:7c87d5115704669c364fa04dfcdd110e2969049db4168c8f1325b42471427f7b"
+      },
+      {
+        "name": "e-callisto-fits-analyzer_3.4.0-beta_macOS_lite_arm64.dmg",
+        "size": 15499857,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-callisto-fits-analyzer_3.4.0-beta_macOS_lite_arm64.dmg",
+        "digest": "sha256:c50c565ed3435476dcbf6c702f46f8cb8c5b53cefe3ca4504a254d65e5091acd"
+      },
+      {
+        "name": "e-CALLISTO_FITS_Analyzer_v3.4.0-beta_Setup.exe",
+        "size": 274156413,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-CALLISTO_FITS_Analyzer_v3.4.0-beta_Setup.exe",
+        "digest": "sha256:3064180af3e5b162f011294f718504101c74a483d2ceb15505f001391e0f0d77"
+      },
+      {
+        "name": "e-CALLISTO_FITS_Analyzer_v3.4.0-beta_Setup_arm64.exe",
+        "size": 139378281,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-CALLISTO_FITS_Analyzer_v3.4.0-beta_Setup_arm64.exe",
+        "digest": "sha256:797ea5f28a4555b44255dcf6dad74f5aca6b08a96302570f2744f03774413641"
+      },
+      {
+        "name": "e-CALLISTO_FITS_Analyzer_v3.4.0-beta_Setup_lite.exe",
+        "size": 12158621,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-CALLISTO_FITS_Analyzer_v3.4.0-beta_Setup_lite.exe",
+        "digest": "sha256:1bb50b2ed1c4067c989a7247115981c831fca88e9b5ab3c2b5bdc21439d832e4"
+      },
+      {
+        "name": "e-CALLISTO_FITS_Analyzer_v3.4.0-beta_Setup_lite_arm64.exe",
+        "size": 11315097,
+        "browser_download_url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/download/v3.4.0-beta/e-CALLISTO_FITS_Analyzer_v3.4.0-beta_Setup_lite_arm64.exe",
+        "digest": "sha256:bb8f858a04acd4d8fbf879caebbf4bdeffbe10f760e1ad33583dbec388a65668"
+      }
+    ]
+  },
+  {
     "tag": "v3.3.1",
     "prerelease": false,
     "url": "https://github.com/SaanDev/e-Callisto_FITS_Analyzer/releases/tag/v3.3.1",

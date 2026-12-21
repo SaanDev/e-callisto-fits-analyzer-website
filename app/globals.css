@@ -682,6 +682,14 @@ body:has(.workspace-lightbox[open]) { overflow: hidden; }
 .download-build p { font-size: 13.5px; }
 .download-build .button { margin-top: 12px; width: 100%; }
 .download-build .download-meta { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.beta-grid { align-items: start; }
+.beta-grid .download-card { padding: clamp(18px, 2vw, 26px); }
+.beta-grid .platform-head h3 { font-size: 19px; }
+.beta-files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.beta-files .button { gap: 6px; padding-inline: 6px; }
+.beta-files .button span { color: var(--muted); font-size: 11px; font-weight: 500; }
+.beta-grid .checksum .button { margin-top: 0; }
+.beta-grid .copy-row .status:empty { display: none; }
 .checksum { margin-top: 10px; }
 .checksum summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); list-style: none; display: flex; align-items: center; gap: 6px; }
 .checksum summary::-webkit-details-marker { display: none; }

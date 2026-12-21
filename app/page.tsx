@@ -5,7 +5,7 @@ import { InstallerDownloadCount } from '@/components/stats-band';
 import { GitHubIcon } from '@/components/icons';
 import EditionComparison from '@/components/edition-comparison';
 import JsonLd from '@/components/json-ld';
-import { asset, links, version } from '@/lib/site';
+import { asset, betaReleaseTag, links, version } from '@/lib/site';
 import { pageMetadata, siteName, defaultDescription, websiteData, softwareData } from '@/lib/seo';
 
 export const metadata = pageMetadata({ title: `${siteName} · Solar radio burst analysis software`, absoluteTitle: true, description: defaultDescription, path: '/' });
@@ -36,7 +36,7 @@ export default function Home() {
     <section className="product-hero" aria-labelledby="home-title">
       <div className="wrap hero-grid">
         <div className="hero-content">
-          <Link className="product-release" href="/download/#whats-new"><span>AVAILABLE NOW</span>v{version} · Solar area measurement fix<ArrowRight size={14} /></Link>
+          <Link className="product-release" href="/download/#beta"><span>PRE-RELEASE</span>{betaReleaseTag} · Multi-event Type II analysis<ArrowRight size={14} /></Link>
           <h1 id="home-title"><span className="product-name">e-CALLISTO FITS Analyzer</span>Solar radio data.<br /><em>Scientific clarity.</em></h1>
           <p className="product-lede">Turn solar observations into scientific insight. Explore dynamic spectra, measure radio bursts and connect the full story of a solar eruption in one desktop toolkit.</p>
           <div className="actions">
@@ -99,7 +99,8 @@ export default function Home() {
         <p>A focused radio workflow or the complete solar analysis toolkit. Choose what fits your research, on any supported platform.</p>
       </div>
       <EditionComparison />
-      <div className="home-release-note"><span className="tag">v{version}</span><p>This update fixes subpixel area measurements and adds a Donate button to both editions.</p><Link className="text-link" href="/download/#whats-new">See what’s new<ArrowRight size={15} /></Link></div>
+      <div className="home-release-note"><span className="tag">Stable · v{version}</span><p>This update fixes subpixel area measurements and adds a Donate button to both editions.</p><Link className="text-link" href="/download/#whats-new">See what’s new<ArrowRight size={15} /></Link></div>
+      <div className="home-release-note"><span className="tag solar">{betaReleaseTag}</span><p>Try named Type II sessions, multi-event exports and new Linux packages.</p><Link className="text-link" href="/download/#beta-downloads">Beta downloads<ArrowRight size={15} /></Link></div>
     </section>
 
     <section className="section band home-resources" aria-labelledby="resources-title">

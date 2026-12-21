@@ -1,27 +1,28 @@
 import Link from 'next/link';
 import { Monitor, Terminal, Laptop, Wrench, Info, BookOpen, ArrowRight, Activity, Box, Orbit, Image as ImageIcon, FolderOpen, Satellite, Sparkles, Zap, CalendarRange, PanelsTopLeft, Earth, Ruler, Heart, Download } from 'lucide-react';
 import PageIntro from '@/components/page-intro';
+import BetaDownloads from '@/components/beta-downloads';
 import DownloadCards from '@/components/download-cards';
 import EditionComparison from '@/components/edition-comparison';
 import releases from '@/releases-verified.json';
-import { type Highlight, highlights, highlightsV320, highlightsV330, releaseHighlights, fixes, notes, patchReleases } from '@/lib/release-notes';
-import { asset, currentReleaseTag, links, releaseDate, version, liteVersion, guidePdf } from '@/lib/site';
+import { type Highlight, betaHighlights, highlights, highlightsV320, highlightsV330, releaseHighlights, fixes, notes, patchReleases } from '@/lib/release-notes';
+import { asset, betaReleaseDate, betaReleaseTag, currentReleaseTag, links, releaseDate, version, liteVersion, guidePdf } from '@/lib/site';
 import JsonLd from '@/components/json-ld';
 import { pageMetadata, softwareData } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Download · Full analyzer & Lite',
-  description: `Download e-CALLISTO FITS Analyzer and Analyzer Lite v${version} for Windows and Linux (x64 and ARM64) or macOS (Apple silicon).`,
+  description: `Download e-CALLISTO FITS Analyzer and Lite for Windows, Linux or macOS. Choose stable v${version} or try ${betaReleaseTag} for multi-event Type II analysis.`,
   path: '/download/',
 });
 
-const icons = { lite: Zap, context: CalendarRange, composer: PanelsTopLeft, geomagnetic: Earth, archives: Satellite, projects: FolderOpen, reports: BookOpen, imaging: ImageIcon, reset: Sparkles, radio: Activity, gcs: Box, solar: Orbit, figures: ImageIcon, files: FolderOpen, downloader: Satellite, surface: Ruler, updates: Download, donate: Heart };
+const icons = { linux: Terminal, lite: Zap, context: CalendarRange, composer: PanelsTopLeft, geomagnetic: Earth, archives: Satellite, projects: FolderOpen, reports: BookOpen, imaging: ImageIcon, reset: Sparkles, radio: Activity, gcs: Box, solar: Orbit, figures: ImageIcon, files: FolderOpen, downloader: Satellite, surface: Ruler, updates: Download, donate: Heart };
 
 const platformNames: Record<string, string> = { windows: 'Windows', macos: 'macOS', linux: 'Linux', appimage: 'AppImage' };
 
 const previous = Object.values(releases.reduce<Record<string, { version: string; prerelease: boolean; platforms: { name: string; url: string }[] }>>((all, r) => {
   const [, version, platform] = r.tag.match(/^v([^(]+)(?:\(([^)]+)\))?$/) ?? [];
-  if (!version || r.tag === currentReleaseTag) return all;
+  if (!version || r.tag === currentReleaseTag || r.tag === betaReleaseTag) return all;
   all[version] ??= { version, prerelease: r.prerelease, platforms: [] };
   all[version].platforms.push({ name: platform ? platformNames[platform.toLowerCase()] ?? platform : 'All installers', url: r.url });
   return all;
@@ -52,6 +53,8 @@ export default function Downloads() {
         <Link className="button primary" href="#installers">Download full analyzer</Link>
         <Link className="button" href="#lite">Analyzer Lite</Link>
         <Link className="button" href="#whats-new">What’s new in v{version}</Link>
+        <Link className="button" href="#beta">Explore {betaReleaseTag}</Link>
+        <Link className="button" href="#beta-downloads"><Download size={16} />Beta downloads</Link>
       </nav>
       <div className="section-heading" data-reveal>
         <div><span className="eyebrow">Full analyzer + Lite</span><h2>The tools your research needs.</h2></div>
@@ -67,7 +70,7 @@ export default function Downloads() {
     <section className="section band" id="installers">
       <div className="wrap">
         <div className="section-heading" data-reveal>
-          <div><span className="eyebrow">v{version} · {releaseDate}</span><h2>Download the full analyzer.</h2></div>
+          <div><span className="eyebrow">Stable · v{version} · {releaseDate}</span><h2>Download the full analyzer.</h2></div>
           <p>The complete solar radio, imaging and CME toolkit. See the <Link className="text-link" href="#install">installation steps</Link> for your platform.</p>
         </div>
         <DownloadCards />
@@ -81,7 +84,7 @@ export default function Downloads() {
 
     <section className="section wrap" id="lite">
       <div className="section-heading" data-reveal>
-        <div><span className="eyebrow">v{liteVersion} · Available now</span><h2>Less overhead.<br />More CALLISTO.</h2></div>
+        <div><span className="eyebrow">Stable · v{liteVersion}</span><h2>Less overhead.<br />More CALLISTO.</h2></div>
         <p>Built in Rust for a lightweight, responsive radio workspace, with GPU rendering and software fallbacks. Keep background subtraction, RFI cleaning, ridge tracking, Type II analysis, projects and exports in a familiar interface.</p>
       </div>
       <DownloadCards edition="lite" />
@@ -125,6 +128,35 @@ export default function Downloads() {
           </article>
         </div>
         <p className="small" style={{ marginTop: 22 }} data-reveal>The macOS app is signed ad hoc and not notarized, so macOS asks for confirmation once per installed version. Full steps are in <Link className="text-link" href="/guide/installation/">Chapter 2 of the user guide</Link>.</p>
+      </div>
+    </section>
+
+    <section className="section wrap" id="beta">
+      <div className="section-heading" data-reveal>
+        <div><span className="eyebrow">Pre-release · {betaReleaseDate}</span><h2>What’s new in {betaReleaseTag}</h2></div>
+        <p>Analyze several Type II events on one spectrum in the full analyzer. Both editions also add RPM and AppImage downloads for Linux.</p>
+      </div>
+      <HighlightGrid entries={betaHighlights} />
+      <div className="actions" style={{ marginTop: 28 }}>
+        <Link className="button primary" href="#beta-downloads"><Download size={17} />Download the beta</Link>
+        <a className="button" href={asset(`/docs/release-notes/RELEASE_NOTES_${betaReleaseTag}.md`)} download><BookOpen size={17} />Beta release notes</a>
+        <a className="button ghost" href={`${links.releases}/tag/${betaReleaseTag}`} target="_blank" rel="noreferrer">View on GitHub <ArrowRight size={16} /></a>
+      </div>
+    </section>
+
+    <section className="section band" id="beta-downloads">
+      <div className="wrap">
+        <div className="section-heading" data-reveal>
+          <div><span className="eyebrow">Pre-release · Full analyzer + Lite</span><h2>Download {betaReleaseTag}</h2></div>
+          <p>Choose Full for {betaReleaseTag} or Lite for {betaReleaseTag}-lite. The app’s update checker skips pre-releases, so download the beta here to try it.</p>
+        </div>
+        <div className="notice">
+          <strong>Beta installers replace the installed version of the same edition.</strong>
+          <p>For everyday use, choose the stable <Link className="text-link" href="#installers">full analyzer</Link> or <Link className="text-link" href="#lite">Analyzer Lite</Link>. The beta opens projects from v3.2.0, v3.3.0 and v3.3.1. If you reopen a beta project in v3.3.1, you’ll see only the selected session and active event.</p>
+        </div>
+        <BetaDownloads />
+        <p className="small edition-note">All Linux formats require glibc 2.35 or newer on x64 and 2.39 or newer on ARM64. RHEL, Rocky Linux and AlmaLinux 9 cannot run these builds.</p>
+        <p className="small edition-note">Found a problem? Choose <strong>About → Report a Bug</strong> in the app and include the steps to reproduce it.</p>
       </div>
     </section>
 

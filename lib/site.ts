@@ -31,6 +31,8 @@ export const version = '3.3.1';
 export const releaseDate = '20 December 2026';
 export const liteVersion = `${version}-lite`;
 export const currentReleaseTag = `v${version}`;
+export const betaReleaseTag = 'v3.4.0-beta';
+export const betaReleaseDate = '21 December 2026';
 
 export const repo = 'https://github.com/SaanDev/e-Callisto_FITS_Analyzer';
 export const links = {

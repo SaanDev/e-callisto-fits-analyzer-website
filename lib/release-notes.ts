@@ -155,3 +155,18 @@ export const releaseHighlights: Highlight[] = [
     ['Copy the link', 'If the browser can’t open, the app displays the address so you can copy it.'],
   ] },
 ];
+
+export const betaHighlights: Highlight[] = [
+  { id: 'radio', title: 'Named analysis sessions', items: [
+    ['One session per lane', 'Name each Type II lane and keep its intensity maxima and fit together. Switch sessions to compare lanes without repeating the fit.'],
+    ['Multiple events', 'Assign an upper and lower band to each event. Other events fade while you pick points on the active one.'],
+  ] },
+  { id: 'figures', title: 'Band splitting and exports', items: [
+    ['Keep your zoom', 'Pick both bands at the same magnification, read times in UT and choose which annotations appear on the plot.'],
+    ['Compare results', 'Plot one event or all of them. Export to Excel, CSV, TXT or JSON, or generate a project report covering every session and event.'],
+  ] },
+  { id: 'linux', title: 'More Linux packages', items: [
+    ['Full analyzer and Lite', 'Choose a Debian package, an RPM for distributions such as Fedora, or a portable AppImage. All three formats support x64 and ARM64.'],
+    ['Matching updates', 'The update checker offers the same package format you used to install or run the app.'],
+  ] },
+];
